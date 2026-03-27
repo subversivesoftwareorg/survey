@@ -1,0 +1,514 @@
+{
+  "version": "1.0",
+  "patterns": [
+    {
+      "id": "mobile_hotspot_iphone",
+      "category": "mobile_hotspot",
+      "label": "iPhone Personal Hotspot",
+      "ssidRules": [
+        { "type": "contains", "value": "iPhone" }
+      ],
+      "ouiHints": [],
+      "priority": 100
+    },
+    {
+      "id": "mobile_hotspot_android",
+      "category": "mobile_hotspot",
+      "label": "Android Personal Hotspot",
+      "ssidRules": [
+        { "type": "contains", "value": "AndroidAP" },
+        { "type": "contains", "value": "Android AP" },
+        { "type": "contains", "value": "DIRECT-" },
+        { "type": "contains", "value": "Galaxy" },
+        { "type": "contains", "value": "Pixel" },
+        { "type": "contains", "value": "Hotspot" }
+      ],
+      "ouiHints": [],
+      "priority": 90
+    },
+    {
+      "id": "mobile_hotspot_generic",
+      "category": "mobile_hotspot",
+      "label": "Mobile Hotspot",
+      "ssidRules": [
+        { "type": "contains", "value": "hotspot" },
+        { "type": "contains", "value": "Mobile WiFi" },
+        { "type": "contains", "value": "MiFi" },
+        { "type": "contains", "value": "Jetpack" },
+        { "type": "prefix", "value": "iPhone" }
+      ],
+      "ouiHints": [],
+      "priority": 85
+    },
+    {
+      "id": "wifi_direct",
+      "category": "wifi_direct",
+      "label": "Wi-Fi Direct Device",
+      "ssidRules": [
+        { "type": "prefix", "value": "DIRECT-" }
+      ],
+      "ouiHints": [],
+      "priority": 95
+    },
+    {
+      "id": "isp_xfinity",
+      "category": "isp_gateway",
+      "label": "Xfinity / Comcast Gateway",
+      "ssidRules": [
+        { "type": "prefix", "value": "xfinitywifi" },
+        { "type": "prefix", "value": "XFINITY" },
+        { "type": "prefix", "value": "CableWiFi" }
+      ],
+      "ouiHints": ["00:01:5A", "00:00:0E", "C0:FF:D4"],
+      "priority": 95
+    },
+    {
+      "id": "isp_att",
+      "category": "isp_gateway",
+      "label": "AT&T Gateway",
+      "ssidRules": [
+        { "type": "prefix", "value": "ATTWifi" },
+        { "type": "prefix", "value": "2WIRE" },
+        { "type": "prefix", "value": "att-" },
+        { "type": "contains", "value": "ATT-" }
+      ],
+      "ouiHints": [],
+      "priority": 90
+    },
+    {
+      "id": "isp_spectrum",
+      "category": "isp_gateway",
+      "label": "Spectrum / Charter Gateway",
+      "ssidRules": [
+        { "type": "prefix", "value": "SpectrumWiFi" },
+        { "type": "prefix", "value": "Charter" },
+        { "type": "prefix", "value": "TWC-" }
+      ],
+      "ouiHints": [],
+      "priority": 90
+    },
+    {
+      "id": "isp_verizon",
+      "category": "isp_gateway",
+      "label": "Verizon FiOS Gateway",
+      "ssidRules": [
+        { "type": "prefix", "value": "Verizon-" },
+        { "type": "prefix", "value": "FiOS-" },
+        { "type": "prefix", "value": "MyFiosGateway" }
+      ],
+      "ouiHints": [],
+      "priority": 90
+    },
+    {
+      "id": "isp_cox",
+      "category": "isp_gateway",
+      "label": "Cox Communications Gateway",
+      "ssidRules": [
+        { "type": "prefix", "value": "CoxWifi" },
+        { "type": "prefix", "value": "Cox-" }
+      ],
+      "ouiHints": [],
+      "priority": 90
+    },
+    {
+      "id": "isp_centurylink",
+      "category": "isp_gateway",
+      "label": "CenturyLink / Lumen Gateway",
+      "ssidRules": [
+        { "type": "prefix", "value": "CenturyLink" },
+        { "type": "prefix", "value": "Lumen-" },
+        { "type": "prefix", "value": "Quantum" }
+      ],
+      "ouiHints": [],
+      "priority": 88
+    },
+    {
+      "id": "isp_tmobile_home",
+      "category": "isp_gateway",
+      "label": "T-Mobile Home Internet Gateway",
+      "ssidRules": [
+        { "type": "prefix", "value": "T-Mobile" },
+        { "type": "contains", "value": "TMobile" }
+      ],
+      "ouiHints": [],
+      "priority": 85
+    },
+    {
+      "id": "home_router_asus",
+      "category": "home_router",
+      "label": "ASUS Home Router",
+      "ssidRules": [
+        { "type": "prefix", "value": "ASUS_" },
+        { "type": "prefix", "value": "ASUS" },
+        { "type": "prefix", "value": "AsusWrt" }
+      ],
+      "ouiHints": ["04:D4:C4", "10:C3:7B", "2C:FD:A1", "50:46:5D"],
+      "priority": 80
+    },
+    {
+      "id": "home_router_netgear",
+      "category": "home_router",
+      "label": "NETGEAR Home Router",
+      "ssidRules": [
+        { "type": "prefix", "value": "NETGEAR" },
+        { "type": "prefix", "value": "Netgear" },
+        { "type": "prefix", "value": "ORBI" }
+      ],
+      "ouiHints": ["C0:FF:D4", "20:4E:7F", "A0:04:60", "9C:3D:CF"],
+      "priority": 80
+    },
+    {
+      "id": "home_router_linksys",
+      "category": "home_router",
+      "label": "Linksys Home Router",
+      "ssidRules": [
+        { "type": "prefix", "value": "linksys" },
+        { "type": "prefix", "value": "Linksys" },
+        { "type": "prefix", "value": "Velop" }
+      ],
+      "ouiHints": ["C0:56:27", "58:EF:68", "20:AA:4B"],
+      "priority": 80
+    },
+    {
+      "id": "home_router_tplink",
+      "category": "home_router",
+      "label": "TP-Link Home Router",
+      "ssidRules": [
+        { "type": "prefix", "value": "TP-Link" },
+        { "type": "prefix", "value": "TP_Link" },
+        { "type": "prefix", "value": "Deco" }
+      ],
+      "ouiHints": ["74:EA:3A", "00:50:7F", "F4:F2:6D", "DC:FE:18"],
+      "priority": 80
+    },
+    {
+      "id": "home_router_eero",
+      "category": "home_router",
+      "label": "Amazon eero Mesh Router",
+      "ssidRules": [],
+      "ouiHints": ["E4:95:6E", "F4:F5:D8", "2C:9D:65"],
+      "priority": 70
+    },
+    {
+      "id": "home_router_google",
+      "category": "home_router",
+      "label": "Google WiFi / Nest WiFi",
+      "ssidRules": [
+        { "type": "contains", "value": "GoogleWifi" },
+        { "type": "contains", "value": "Google Wifi" }
+      ],
+      "ouiHints": ["54:60:09", "20:16:B9", "D8:3A:DD"],
+      "priority": 82
+    },
+    {
+      "id": "home_router_ubiquiti",
+      "category": "home_router",
+      "label": "Ubiquiti UniFi Access Point",
+      "ssidRules": [
+        { "type": "contains", "value": "UniFi" },
+        { "type": "prefix", "value": "UAP" }
+      ],
+      "ouiHints": ["FC:EC:DA", "18:E8:29", "74:83:C2", "00:27:22"],
+      "priority": 85
+    },
+    {
+      "id": "home_router_merlin",
+      "category": "home_router",
+      "label": "ASUS Merlin Router",
+      "ssidRules": [
+        { "type": "contains", "value": "Merlin" }
+      ],
+      "ouiHints": [],
+      "priority": 83
+    },
+    {
+      "id": "corporate_cisco",
+      "category": "corporate",
+      "label": "Cisco Enterprise Network",
+      "ssidRules": [
+        { "type": "contains", "value": "Cisco" },
+        { "type": "prefix", "value": "cisco-" }
+      ],
+      "ouiHints": ["00:1A:A2", "00:24:14", "58:BC:27", "00:2A:10"],
+      "priority": 88
+    },
+    {
+      "id": "corporate_aruba",
+      "category": "corporate",
+      "label": "Aruba Enterprise Network",
+      "ssidRules": [
+        { "type": "contains", "value": "Aruba" }
+      ],
+      "ouiHints": ["00:0B:86", "24:DE:C6", "D8:C7:C8", "9C:8C:D8"],
+      "priority": 85
+    },
+    {
+      "id": "corporate_fortinet",
+      "category": "corporate",
+      "label": "Fortinet Enterprise Network",
+      "ssidRules": [
+        { "type": "contains", "value": "Fortinet" },
+        { "type": "prefix", "value": "FortAP" }
+      ],
+      "ouiHints": ["00:09:0F", "70:4C:A5"],
+      "priority": 85
+    },
+    {
+      "id": "corporate_eduroam",
+      "category": "corporate",
+      "label": "eduroam (University / Research)",
+      "ssidRules": [
+        { "type": "exact", "value": "eduroam" }
+      ],
+      "ouiHints": [],
+      "priority": 95
+    },
+    {
+      "id": "corporate_guest",
+      "category": "corporate",
+      "label": "Corporate Guest Network",
+      "ssidRules": [
+        { "type": "contains", "value": "Corp" },
+        { "type": "contains", "value": "corporate" },
+        { "type": "suffix", "value": "-guest" },
+        { "type": "suffix", "value": "_guest" },
+        { "type": "contains", "value": "Guest" },
+        { "type": "contains", "value": "BYOD" }
+      ],
+      "ouiHints": [],
+      "priority": 72
+    },
+    {
+      "id": "venue_starbucks",
+      "category": "venue",
+      "label": "Starbucks WiFi",
+      "ssidRules": [
+        { "type": "exact", "value": "Google Starbucks" },
+        { "type": "contains", "value": "Starbucks" }
+      ],
+      "ouiHints": [],
+      "priority": 95
+    },
+    {
+      "id": "venue_airport_boingo",
+      "category": "venue",
+      "label": "Boingo Airport / Venue WiFi",
+      "ssidRules": [
+        { "type": "exact", "value": "Boingo Hotspot" },
+        { "type": "exact", "value": "Boingo_Hotspot" },
+        { "type": "contains", "value": "Boingo" }
+      ],
+      "ouiHints": [],
+      "priority": 95
+    },
+    {
+      "id": "venue_hotel",
+      "category": "venue",
+      "label": "Hotel / Hospitality WiFi",
+      "ssidRules": [
+        { "type": "contains", "value": "Hotel" },
+        { "type": "contains", "value": "Hilton" },
+        { "type": "contains", "value": "Marriott" },
+        { "type": "contains", "value": "Hyatt" },
+        { "type": "contains", "value": "IHG" },
+        { "type": "contains", "value": "Wyndham" },
+        { "type": "contains", "value": "Radisson" },
+        { "type": "contains", "value": "Sheraton" },
+        { "type": "contains", "value": "Westin" },
+        { "type": "contains", "value": "Holiday Inn" },
+        { "type": "contains", "value": "Hampton Inn" },
+        { "type": "contains", "value": "Courtyard" },
+        { "type": "contains", "value": "LODGE_" }
+      ],
+      "ouiHints": [],
+      "priority": 85
+    },
+    {
+      "id": "venue_library",
+      "category": "venue",
+      "label": "Public Library WiFi",
+      "ssidRules": [
+        { "type": "contains", "value": "Library" },
+        { "type": "contains", "value": "PublicLibrary" }
+      ],
+      "ouiHints": [],
+      "priority": 85
+    },
+    {
+      "id": "venue_retail",
+      "category": "retail",
+      "label": "Retail Store WiFi",
+      "ssidRules": [
+        { "type": "contains", "value": "StoreWiFi" },
+        { "type": "contains", "value": "ShopWifi" },
+        { "type": "contains", "value": "Target" },
+        { "type": "contains", "value": "Walmart" },
+        { "type": "contains", "value": "BestBuy" },
+        { "type": "contains", "value": "Best Buy" },
+        { "type": "contains", "value": "HomeDepot" },
+        { "type": "contains", "value": "Home Depot" },
+        { "type": "contains", "value": "Costco" },
+        { "type": "contains", "value": "WholeFoods" },
+        { "type": "contains", "value": "Whole Foods" },
+        { "type": "contains", "value": "Apple Store" },
+        { "type": "exact", "value": "Apple Store" }
+      ],
+      "ouiHints": [],
+      "priority": 88
+    },
+    {
+      "id": "transit_amtrak",
+      "category": "transit",
+      "label": "Amtrak Train WiFi",
+      "ssidRules": [
+        { "type": "contains", "value": "Amtrak" }
+      ],
+      "ouiHints": [],
+      "priority": 92
+    },
+    {
+      "id": "transit_airline",
+      "category": "transit",
+      "label": "In-Flight WiFi",
+      "ssidRules": [
+        { "type": "contains", "value": "gogoinflight" },
+        { "type": "contains", "value": "Gogo" },
+        { "type": "contains", "value": "ViaSat" },
+        { "type": "contains", "value": "Viasat" },
+        { "type": "contains", "value": "Panasonic Avionics" },
+        { "type": "contains", "value": "inflight" },
+        { "type": "contains", "value": "InFlight" },
+        { "type": "contains", "value": "AA-Inflight" },
+        { "type": "contains", "value": "DeltaWifi" },
+        { "type": "contains", "value": "United_wifi" },
+        { "type": "contains", "value": "SouthwestWifi" }
+      ],
+      "ouiHints": [],
+      "priority": 95
+    },
+    {
+      "id": "transit_bus",
+      "category": "transit",
+      "label": "Bus / Transit WiFi",
+      "ssidRules": [
+        { "type": "contains", "value": "Greyhound" },
+        { "type": "contains", "value": "FlixBus" },
+        { "type": "contains", "value": "TransitWiFi" },
+        { "type": "contains", "value": "BusWifi" }
+      ],
+      "ouiHints": [],
+      "priority": 88
+    },
+    {
+      "id": "iot_printer",
+      "category": "iot_ap",
+      "label": "Printer / Copier Direct WiFi",
+      "ssidRules": [
+        { "type": "prefix", "value": "EPSON" },
+        { "type": "prefix", "value": "HP-Print" },
+        { "type": "prefix", "value": "HP " },
+        { "type": "prefix", "value": "Canon" },
+        { "type": "prefix", "value": "SAMSUNG_" },
+        { "type": "prefix", "value": "Brother" },
+        { "type": "prefix", "value": "Xerox" }
+      ],
+      "ouiHints": [],
+      "priority": 88
+    },
+    {
+      "id": "iot_camera",
+      "category": "iot_ap",
+      "label": "IP Camera / Security Camera",
+      "ssidRules": [
+        { "type": "prefix", "value": "Wyze" },
+        { "type": "prefix", "value": "Ring-" },
+        { "type": "prefix", "value": "Arlo" },
+        { "type": "prefix", "value": "Nest" },
+        { "type": "prefix", "value": "Hikvision" },
+        { "type": "prefix", "value": "Dahua" },
+        { "type": "contains", "value": "IPCamera" },
+        { "type": "contains", "value": "ipcam" }
+      ],
+      "ouiHints": [],
+      "priority": 85
+    },
+    {
+      "id": "iot_smarttv",
+      "category": "iot_ap",
+      "label": "Smart TV / Display",
+      "ssidRules": [
+        { "type": "prefix", "value": "Chromecast" },
+        { "type": "prefix", "value": "Roku-" },
+        { "type": "prefix", "value": "Fire TV" },
+        { "type": "prefix", "value": "FireTV" }
+      ],
+      "ouiHints": [],
+      "priority": 83
+    },
+    {
+      "id": "iot_smarthome",
+      "category": "iot_ap",
+      "label": "Smart Home Device AP",
+      "ssidRules": [
+        { "type": "prefix", "value": "Sonos-" },
+        { "type": "prefix", "value": "ecobee" },
+        { "type": "prefix", "value": "Philips Hue" },
+        { "type": "prefix", "value": "SmartThings" },
+        { "type": "prefix", "value": "Wemo." },
+        { "type": "contains", "value": "SmartPlug" },
+        { "type": "contains", "value": "ESP_" },
+        { "type": "contains", "value": "ESP8266" },
+        { "type": "contains", "value": "ESP32" }
+      ],
+      "ouiHints": [],
+      "priority": 80
+    },
+    {
+      "id": "iot_vehicle",
+      "category": "iot_ap",
+      "label": "Vehicle WiFi Hotspot",
+      "ssidRules": [
+        { "type": "prefix", "value": "OnStar" },
+        { "type": "prefix", "value": "Tesla" },
+        { "type": "contains", "value": "CarWifi" },
+        { "type": "contains", "value": "Car Wifi" },
+        { "type": "contains", "value": "ToyotaWifi" },
+        { "type": "contains", "value": "HondaWifi" }
+      ],
+      "ouiHints": [],
+      "priority": 82
+    },
+    {
+      "id": "public_municipal",
+      "category": "venue",
+      "label": "Municipal / Government WiFi",
+      "ssidRules": [
+        { "type": "contains", "value": "CityWifi" },
+        { "type": "contains", "value": "City Wifi" },
+        { "type": "contains", "value": "MuniWifi" },
+        { "type": "contains", "value": "PublicWifi" },
+        { "type": "contains", "value": "Free WiFi" },
+        { "type": "contains", "value": "FreeWifi" }
+      ],
+      "ouiHints": [],
+      "priority": 75
+    },
+    {
+      "id": "home_router_default",
+      "category": "home_router",
+      "label": "Home Router (Default SSID)",
+      "ssidRules": [
+        { "type": "exact", "value": "linksys" },
+        { "type": "exact", "value": "default" },
+        { "type": "exact", "value": "HOME" },
+        { "type": "prefix", "value": "mynetwork" },
+        { "type": "exact", "value": "Wireless" },
+        { "type": "exact", "value": "WLAN" },
+        { "type": "prefix", "value": "Wifi-" },
+        { "type": "prefix", "value": "WiFi-" }
+      ],
+      "ouiHints": [],
+      "priority": 60
+    }
+  ]
+}

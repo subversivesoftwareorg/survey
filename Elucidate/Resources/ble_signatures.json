@@ -1,0 +1,836 @@
+{
+  "version": "2.0",
+  "signatures": [
+    {
+      "name": "Meta Ray-Ban (Meta View)",
+      "category": "glasses",
+      "threat": "high",
+      "companyIDs": ["0x01AB"],
+      "description": "Meta Ray-Ban Stories smart glasses with camera and microphone. Can discreetly record video and take photos without an obvious indicator."
+    },
+    {
+      "name": "Meta Ray-Ban (Gen 2 / Meta AI)",
+      "category": "glasses",
+      "threat": "high",
+      "companyIDs": ["0x058E"],
+      "description": "Meta Ray-Ban Gen 2 smart glasses with camera, microphone, and Meta AI assistant for live scene analysis."
+    },
+    {
+      "name": "Luxottica Smart Eyewear",
+      "category": "glasses",
+      "threat": "high",
+      "companyIDs": ["0x0D53"],
+      "description": "Luxottica-manufactured smart glasses, including Meta Ray-Ban variants and future branded collaborations."
+    },
+    {
+      "name": "Snap Spectacles",
+      "category": "glasses",
+      "threat": "high",
+      "companyIDs": ["0x03C2"],
+      "description": "Snapchat Spectacles with dual cameras for AR and social content capture."
+    },
+    {
+      "name": "Google Glass Enterprise",
+      "category": "glasses",
+      "threat": "high",
+      "companyIDs": ["0x02FF"],
+      "description": "Google Glass Enterprise Edition with front-facing camera and heads-up display. Used in industrial and healthcare settings."
+    },
+    {
+      "name": "Even Realities G1",
+      "category": "glasses",
+      "threat": "medium",
+      "companyIDs": ["0x0A5C"],
+      "description": "Even Realities G1 AI smart glasses with transparent waveguide display. No camera, but always-connected AI assistant."
+    },
+    {
+      "name": "Amazon Echo Frames",
+      "category": "glasses",
+      "threat": "medium",
+      "description": "Amazon Echo Frames smart glasses with built-in Alexa microphone. No camera, but always-on microphone may capture ambient audio."
+    },
+    {
+      "name": "Vuzix Smart Glasses",
+      "category": "glasses",
+      "threat": "high",
+      "description": "Vuzix Blade or M-Series AR smart glasses with forward-facing camera and display. Used in enterprise AR applications."
+    },
+    {
+      "name": "Epson Moverio",
+      "category": "glasses",
+      "threat": "medium",
+      "description": "Epson Moverio augmented reality smart glasses with camera and binocular optical display."
+    },
+    {
+      "name": "XREAL Air",
+      "category": "glasses",
+      "threat": "medium",
+      "description": "XREAL (formerly Nreal) AR glasses with cameras for mixed-reality passthrough and content display."
+    },
+    {
+      "name": "RealWear HMT",
+      "category": "glasses",
+      "threat": "medium",
+      "description": "RealWear industrial head-mounted display with camera and microphone for hands-free enterprise workflows."
+    },
+    {
+      "name": "Rokid Smart Glasses",
+      "category": "glasses",
+      "threat": "medium",
+      "description": "Rokid AR smart glasses with camera and AI vision capabilities for consumer and enterprise AR."
+    },
+    {
+      "name": "Apple AirTag",
+      "category": "tracker",
+      "threat": "medium",
+      "companyIDs": ["0x004C"],
+      "manufacturerDataPrefix": "1219",
+      "description": "Apple AirTag location tracker using the Find My network. Can be used covertly to track people or property without their knowledge."
+    },
+    {
+      "name": "Tile Tracker",
+      "category": "tracker",
+      "threat": "medium",
+      "serviceUUIDs": ["FEED"],
+      "description": "Tile Bluetooth item tracker. Unexpected presence near your person may indicate unwanted location tracking."
+    },
+    {
+      "name": "Samsung SmartTag",
+      "category": "tracker",
+      "threat": "medium",
+      "serviceUUIDs": ["FD5A"],
+      "description": "Samsung Galaxy SmartTag or SmartTag2 location tracker on the Samsung SmartThings Find network."
+    },
+    {
+      "name": "Chipolo Tracker",
+      "category": "tracker",
+      "threat": "medium",
+      "serviceUUIDs": ["FE33"],
+      "description": "Chipolo ONE or Chipolo CARD Bluetooth item tracker."
+    },
+    {
+      "name": "Pebblebee Tracker",
+      "category": "tracker",
+      "threat": "medium",
+      "serviceUUIDs": ["FEBE"],
+      "description": "Pebblebee (formerly TrackR) Bluetooth item tracker for keys, bags, and valuables."
+    },
+    {
+      "name": "TrackR Device",
+      "category": "tracker",
+      "threat": "medium",
+      "description": "TrackR Bluetooth item tracker. Now part of the Pebblebee product line after rebrand."
+    },
+    {
+      "name": "Orbit Keys Tracker",
+      "category": "tracker",
+      "threat": "medium",
+      "description": "Orbit Keys Bluetooth item tracker for keys and small valuables."
+    },
+    {
+      "name": "Eufy SmartTrack",
+      "category": "tracker",
+      "threat": "medium",
+      "description": "Eufy SmartTrack item tracker (Anker Innovations). Used for bags, keys, and luggage tracking."
+    },
+    {
+      "name": "Nutale Tracker",
+      "category": "tracker",
+      "threat": "medium",
+      "description": "Nutale Bluetooth item tracker compatible with the Apple Find My network."
+    },
+    {
+      "name": "Google Find My Device Tag",
+      "category": "tracker",
+      "threat": "medium",
+      "companyIDs": ["0x00E0"],
+      "manufacturerDataPrefix": "aa01",
+      "description": "Google Find My Device network accessory tag — enables location sharing within the Android ecosystem."
+    },
+    {
+      "name": "Apple AirPods / Beats Headphones",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x004C"],
+      "manufacturerDataPrefix": "0719",
+      "description": "Apple AirPods or Beats audio product. Apple uses type 0x07 in manufacturer data for audio accessories (AirPods, AirPods Pro, AirPods Max, Beats)."
+    },
+    {
+      "name": "Apple iBeacon",
+      "category": "other",
+      "threat": "low",
+      "companyIDs": ["0x004C"],
+      "manufacturerDataPrefix": "0215",
+      "description": "Apple iBeacon proximity beacon. Used in retail stores, museums, and venues for location-triggered notifications and proximity marketing."
+    },
+    {
+      "name": "Apple Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x004C"],
+      "description": "Apple device — iPhone, iPad, Mac, Apple Watch, HomePod, or other Apple hardware broadcasting via Bluetooth."
+    },
+    {
+      "name": "Bose Audio Device",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x009E"],
+      "description": "Bose audio product — headphones, earbuds, or speaker (QuietComfort, NC700, SoundLink, Frames)."
+    },
+    {
+      "name": "JBL / AKG / Harman Kardon",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x0057"],
+      "description": "Harman International audio product — JBL headphones/speakers, AKG headphones, or Harman Kardon speakers (Samsung subsidiary)."
+    },
+    {
+      "name": "Jabra Headset",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x005C"],
+      "description": "Jabra professional headset or earbuds (GN Audio A/S). Common in office environments for calls and video conferencing."
+    },
+    {
+      "name": "Google Fast Pair Accessory",
+      "category": "wearable",
+      "threat": "info",
+      "serviceUUIDs": ["FE2C"],
+      "description": "Bluetooth accessory using Google Fast Pair for one-tap Android pairing — typically headphones, earbuds, or speakers."
+    },
+    {
+      "name": "Google Pixel Buds",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x00E0"],
+      "description": "Google Pixel Buds or other Google audio accessory."
+    },
+    {
+      "name": "Samsung Galaxy Buds",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x0075"],
+      "manufacturerDataPrefix": "08",
+      "description": "Samsung Galaxy Buds true wireless earbuds (Live, Pro, 2, 2 Pro, FE)."
+    },
+    {
+      "name": "Sony Headphones / Earbuds",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x012D"],
+      "description": "Sony audio product — WH or WF series headphones or earbuds (WH-1000XM5, WF-1000XM5, LinkBuds, Inzone)."
+    },
+    {
+      "name": "Skullcandy Headphones",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Skullcandy Bluetooth headphones or earbuds (Crusher, Hesh, Indy, Push, Rail series)."
+    },
+    {
+      "name": "Sennheiser / EPOS Audio",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Sennheiser or EPOS audio device (Momentum, Accentum, Adapt series headphones or headsets)."
+    },
+    {
+      "name": "Plantronics / Poly Headset",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Plantronics or Poly (HP) professional Bluetooth headset for office and unified communications."
+    },
+    {
+      "name": "Anker Soundcore",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Anker Soundcore Bluetooth audio product (Life Q, Liberty, Space series headphones or speakers)."
+    },
+    {
+      "name": "Audio-Technica",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Audio-Technica Bluetooth headphones (ATH-M50xBT, ATH-ANC, ATH-SQ series)."
+    },
+    {
+      "name": "Fitbit",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x0224"],
+      "description": "Fitbit fitness tracker or smartwatch (Charge, Sense, Versa, Inspire, Luxe series)."
+    },
+    {
+      "name": "Garmin Device",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x0087"],
+      "description": "Garmin GPS watch or fitness device (Forerunner, Fenix, Venu, Epix, Edge, inReach)."
+    },
+    {
+      "name": "Polar Device",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x00CA"],
+      "description": "Polar Electro fitness device — GPS watch or heart rate monitor (Vantage, Ignite, Grit X, H10 chest strap)."
+    },
+    {
+      "name": "Amazfit / Zepp Watch",
+      "category": "wearable",
+      "threat": "info",
+      "companyIDs": ["0x02E5"],
+      "description": "Amazfit or Zepp Health smartwatch (GTR, GTS, T-Rex, Bip, Falcon series)."
+    },
+    {
+      "name": "Heart Rate Monitor",
+      "category": "wearable",
+      "threat": "info",
+      "serviceUUIDs": ["180D"],
+      "description": "Bluetooth Low Energy heart rate monitor — fitness chest strap, armband, or smartwatch broadcasting in HR sensor mode."
+    },
+    {
+      "name": "Cycling Speed / Cadence Sensor",
+      "category": "wearable",
+      "threat": "info",
+      "serviceUUIDs": ["1816"],
+      "description": "Bluetooth cycling speed or cadence sensor attached to a bicycle wheel or crank."
+    },
+    {
+      "name": "Cycling Power Meter",
+      "category": "wearable",
+      "threat": "info",
+      "serviceUUIDs": ["1818"],
+      "description": "Bluetooth cycling power meter — pedal, crank arm, or bottom bracket power sensor."
+    },
+    {
+      "name": "Withings / Nokia Health",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Withings health device — ScanWatch, Steel HR smartwatch, or Body+ smart scale."
+    },
+    {
+      "name": "WHOOP Strap",
+      "category": "wearable",
+      "threat": "info",
+      "description": "WHOOP wearable monitoring heart rate, HRV, sleep stages, and recovery."
+    },
+    {
+      "name": "Wahoo Fitness Device",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Wahoo Fitness device — TICKR heart rate monitor, KICKR smart trainer, or ELEMNT bike computer."
+    },
+    {
+      "name": "Suunto Watch",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Suunto GPS sports watch (Race, Vertical, Peak, 9 series)."
+    },
+    {
+      "name": "Fossil / Skagen Smartwatch",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Fossil Group smartwatch (Fossil Gen 6, Skagen Falster) running Google Wear OS."
+    },
+    {
+      "name": "TicWatch / Mobvoi",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Mobvoi TicWatch Wear OS smartwatch (Pro, E3, GTH series)."
+    },
+    {
+      "name": "Samsung Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0075"],
+      "description": "Samsung Electronics device — Galaxy phone, tablet, laptop, TV, or accessory."
+    },
+    {
+      "name": "Google Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x00E0"],
+      "description": "Google device — Pixel phone, tablet, Chromebook, Nest smart home hardware, or Google accessory."
+    },
+    {
+      "name": "Microsoft Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0006"],
+      "description": "Microsoft device — Surface laptop or tablet, Xbox controller, Microsoft keyboard or mouse, or Windows PC."
+    },
+    {
+      "name": "LG Electronics",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x006B"],
+      "description": "LG Electronics device — phone, laptop, TV, soundbar, or LG ThinQ appliance."
+    },
+    {
+      "name": "Motorola Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0008"],
+      "description": "Motorola device — Moto-series Android phone, two-way radio, or Motorola Solutions enterprise hardware."
+    },
+    {
+      "name": "Sony Interactive (PlayStation)",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x054C"],
+      "description": "Sony Interactive Entertainment device — DualSense (PS5), DualShock 4 (PS4), PlayStation VR controller, or PlayStation headset."
+    },
+    {
+      "name": "Sony Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x012D"],
+      "description": "Sony Corporation device — Xperia phone, Bravia TV, SRS speaker, WH/WF headphones, or other Sony consumer electronics."
+    },
+    {
+      "name": "Xiaomi Device",
+      "category": "other",
+      "threat": "info",
+      "serviceUUIDs": ["FE95"],
+      "description": "Xiaomi, Redmi, or POCO Bluetooth device — phone, Mi Band wearable, earbuds, or Mi Home smart home product."
+    },
+    {
+      "name": "Huawei Device",
+      "category": "other",
+      "threat": "info",
+      "description": "Huawei phone, MatePad tablet, MateBook laptop, Watch GT/Fit smartwatch, or FreeBuds earphones."
+    },
+    {
+      "name": "OnePlus / OPPO Device",
+      "category": "other",
+      "threat": "info",
+      "description": "OnePlus phone or OPPO / Realme device (BBK Electronics group brands)."
+    },
+    {
+      "name": "Logitech Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0069"],
+      "description": "Logitech Bluetooth peripheral — MX mouse or keyboard, G-series gaming gear, headset, or Brio webcam."
+    },
+    {
+      "name": "Bluetooth HID Device",
+      "category": "other",
+      "threat": "info",
+      "serviceUUIDs": ["1812"],
+      "description": "Bluetooth Human Interface Device — keyboard, mouse, game controller, trackpad, stylus, or remote control using the standard HID profile."
+    },
+    {
+      "name": "Nintendo Controller",
+      "category": "other",
+      "threat": "info",
+      "description": "Nintendo Switch accessory — Joy-Con, Pro Controller, or Nintendo Switch Online controller."
+    },
+    {
+      "name": "Steam Deck / Steam Controller",
+      "category": "other",
+      "threat": "info",
+      "description": "Valve Steam Deck handheld gaming PC or Steam Controller input device."
+    },
+    {
+      "name": "Razer Gaming Peripheral",
+      "category": "other",
+      "threat": "info",
+      "description": "Razer Bluetooth gaming device — Barracuda headset, Wolverine controller, Orochi mouse, or BlackWidow keyboard."
+    },
+    {
+      "name": "SteelSeries Peripheral",
+      "category": "other",
+      "threat": "info",
+      "description": "SteelSeries Bluetooth gaming headset or controller (Arctis Nova, Stratus series)."
+    },
+    {
+      "name": "8BitDo Controller",
+      "category": "other",
+      "threat": "info",
+      "description": "8BitDo retro-style Bluetooth game controller (SN30 Pro, Pro 2, Ultimate, Zero series)."
+    },
+    {
+      "name": "Nordic Semiconductor Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0059"],
+      "description": "Device using a Nordic Semiconductor nRF BLE chip — extremely common in fitness wearables, IoT sensors, commercial accessories, and DIY projects."
+    },
+    {
+      "name": "Espressif (ESP32) Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0310"],
+      "description": "Device using an Espressif ESP32 microcontroller — very common in DIY IoT projects, custom smart home sensors, and low-cost Bluetooth accessories."
+    },
+    {
+      "name": "Texas Instruments Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x000D"],
+      "description": "Device using a Texas Instruments BLE chip (CC2640, CC2650, etc.) — common in industrial IoT, medical devices, and automotive applications."
+    },
+    {
+      "name": "Broadcom Chip Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x000F"],
+      "description": "Device using a Broadcom (now Infineon/Cypress) Bluetooth chip — found in a wide range of consumer electronics, laptops, and routers."
+    },
+    {
+      "name": "Qualcomm Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x001D"],
+      "description": "Device using a Qualcomm Bluetooth chipset (Snapdragon) — common in Android phones, laptops, and aptX audio accessories."
+    },
+    {
+      "name": "Ruuvi Sensor Tag",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0499"],
+      "description": "Ruuvi RuuviTag open-source environmental sensor broadcasting temperature, humidity, air pressure, and motion via BLE."
+    },
+    {
+      "name": "Google Eddystone Beacon",
+      "category": "other",
+      "threat": "low",
+      "serviceUUIDs": ["FEAA"],
+      "description": "Google Eddystone BLE beacon broadcasting URL, telemetry, or UID. Used for proximity marketing, indoor navigation, and asset tracking — can track your location as you pass by."
+    },
+    {
+      "name": "Amazon Echo / Alexa Device",
+      "category": "other",
+      "threat": "info",
+      "description": "Amazon Echo speaker or Alexa-enabled device with always-on microphone array listening for the wake word."
+    },
+    {
+      "name": "Philips Hue / Signify",
+      "category": "other",
+      "threat": "info",
+      "description": "Philips Hue smart light bulb, strip, or Signify smart lighting product."
+    },
+    {
+      "name": "IKEA Smart Home",
+      "category": "other",
+      "threat": "info",
+      "description": "IKEA TRÅDFRI smart lighting or IKEA Dirigera smart home hub."
+    },
+    {
+      "name": "Health Thermometer",
+      "category": "wearable",
+      "threat": "info",
+      "serviceUUIDs": ["1809"],
+      "description": "Bluetooth clinical or personal thermometer broadcasting body or surface temperature readings."
+    },
+    {
+      "name": "Blood Pressure Monitor",
+      "category": "wearable",
+      "threat": "info",
+      "serviceUUIDs": ["1810"],
+      "description": "Bluetooth blood pressure cuff or wrist monitor for home health tracking."
+    },
+    {
+      "name": "Weight Scale",
+      "category": "wearable",
+      "threat": "info",
+      "serviceUUIDs": ["181D"],
+      "description": "Bluetooth smart scale broadcasting weight and body composition data."
+    },
+    {
+      "name": "Continuous Glucose Monitor (CGM)",
+      "category": "wearable",
+      "threat": "info",
+      "serviceUUIDs": ["181F"],
+      "description": "Bluetooth CGM for diabetes management (Dexcom G6/G7, Freestyle Libre, Medtronic Guardian). Presence nearby may indicate a person managing diabetes."
+    },
+    {
+      "name": "Environmental Sensor",
+      "category": "other",
+      "threat": "info",
+      "serviceUUIDs": ["181A"],
+      "description": "Bluetooth environmental sensor broadcasting temperature, humidity, CO2, or air quality — Ruuvi, SensorPush, Govee, or similar."
+    },
+    {
+      "name": "Bluetooth Handsfree / Car Kit",
+      "category": "other",
+      "threat": "info",
+      "serviceUUIDs": ["111E"],
+      "description": "Bluetooth Hands-Free Profile (HFP) device — car speakerphone, home phone base station, or headset primarily used for calls."
+    },
+
+    {
+      "name": "Intel Wireless (Windows PC / Laptop)",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0002"],
+      "description": "Windows PC or laptop using an Intel wireless chipset (Intel Wireless, Intel Centrino). The most common Bluetooth chip in Windows laptops — if you see this nearby, it is almost certainly a Windows computer."
+    },
+    {
+      "name": "HP Device",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0066"],
+      "description": "Hewlett-Packard device — HP laptop (EliteBook, ProBook, Spectre, Envy, Omen), desktop, printer, or accessory."
+    },
+    {
+      "name": "Realtek Bluetooth Adapter",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0263"],
+      "description": "Device using a Realtek Bluetooth chip — common in budget laptops, Windows desktops, and USB Bluetooth dongles."
+    },
+    {
+      "name": "Lenovo Laptop",
+      "category": "other",
+      "threat": "info",
+      "description": "Lenovo laptop or tablet — ThinkPad, IdeaPad, Yoga, Legion, or ThinkBook series."
+    },
+    {
+      "name": "Dell Laptop",
+      "category": "other",
+      "threat": "info",
+      "description": "Dell laptop or desktop — XPS, Inspiron, Latitude, Precision, Vostro, or Alienware series."
+    },
+    {
+      "name": "ASUS Device",
+      "category": "other",
+      "threat": "info",
+      "description": "ASUS laptop or desktop — ZenBook, VivoBook, ProArt, ROG (gaming), or TUF series."
+    },
+    {
+      "name": "Acer Device",
+      "category": "other",
+      "threat": "info",
+      "description": "Acer laptop or desktop — Aspire, Swift, Spin, Nitro, or Predator gaming series."
+    },
+    {
+      "name": "Vizio TV",
+      "category": "other",
+      "threat": "info",
+      "description": "Vizio SmartCast TV with Bluetooth for remote and audio device connectivity."
+    },
+    {
+      "name": "TCL TV",
+      "category": "other",
+      "threat": "info",
+      "description": "TCL Smart TV (Roku TV or Google TV built-in) with Bluetooth for remote and soundbar pairing."
+    },
+    {
+      "name": "Hisense TV",
+      "category": "other",
+      "threat": "info",
+      "description": "Hisense Smart TV (Roku, Google TV, or VIDAA OS) with Bluetooth connectivity."
+    },
+    {
+      "name": "Roku Device",
+      "category": "other",
+      "threat": "info",
+      "description": "Roku streaming stick, box, or TV. Uses Bluetooth for the Roku Voice Remote and audio device pairing."
+    },
+    {
+      "name": "Amazon Fire TV",
+      "category": "other",
+      "threat": "info",
+      "description": "Amazon Fire TV Stick or Fire TV Cube. Uses Bluetooth for the Alexa Voice Remote and connected speakers."
+    },
+    {
+      "name": "iRobot Roomba",
+      "category": "other",
+      "threat": "info",
+      "description": "iRobot Roomba robot vacuum or Braava robot mop."
+    },
+    {
+      "name": "Roborock / Dreame / Ecovacs",
+      "category": "other",
+      "threat": "info",
+      "description": "Robot vacuum from Roborock, Dreame, or Ecovacs (Deebot). Connects via Bluetooth for initial setup."
+    },
+    {
+      "name": "Dyson Device",
+      "category": "other",
+      "threat": "info",
+      "description": "Dyson connected appliance — cordless vacuum, air purifier, fan, or hair dryer with Bluetooth app connectivity."
+    },
+    {
+      "name": "August Smart Lock",
+      "category": "other",
+      "threat": "info",
+      "description": "August smart lock for keyless entry. Continuously advertises via BLE to detect phones for auto-unlock."
+    },
+    {
+      "name": "Yale Smart Lock",
+      "category": "other",
+      "threat": "info",
+      "description": "Yale Assure or Yale Access smart lock (ASSA ABLOY). Broadcasts BLE for auto-unlock and app connectivity."
+    },
+    {
+      "name": "Schlage Encode / Sense",
+      "category": "other",
+      "threat": "info",
+      "description": "Schlage Bluetooth smart lock. Advertises BLE for keypad-free access and app management."
+    },
+    {
+      "name": "Kwikset Smart Lock",
+      "category": "other",
+      "threat": "info",
+      "description": "Kwikset Aura or Halo smart lock with Bluetooth for keyless entry."
+    },
+    {
+      "name": "Ecobee Thermostat",
+      "category": "other",
+      "threat": "info",
+      "description": "Ecobee smart thermostat with Bluetooth and built-in Alexa or Siri support."
+    },
+    {
+      "name": "Ring Doorbell / Camera",
+      "category": "other",
+      "threat": "info",
+      "description": "Amazon Ring video doorbell or security camera. Uses Bluetooth for setup and proximity detection."
+    },
+    {
+      "name": "Wyze Camera / Sensor",
+      "category": "other",
+      "threat": "info",
+      "description": "Wyze smart home camera, lock, or sensor. Bluetooth used for device setup and local connectivity."
+    },
+    {
+      "name": "Logitech Conference Camera",
+      "category": "other",
+      "threat": "info",
+      "companyIDs": ["0x0069"],
+      "manufacturerDataPrefix": "0201",
+      "description": "Logitech video conferencing device — Rally, MeetUp, or Zone conference camera and speaker system."
+    },
+    {
+      "name": "Poly Studio / Sync",
+      "category": "other",
+      "threat": "info",
+      "description": "Poly (HP) conference room speakerphone or video bar — Studio, Sync, or Voyager series."
+    },
+    {
+      "name": "Crestron Room System",
+      "category": "other",
+      "threat": "info",
+      "description": "Crestron conference room control system or AV device with Bluetooth connectivity."
+    },
+    {
+      "name": "Zebra Technologies Device",
+      "category": "other",
+      "threat": "low",
+      "description": "Zebra Technologies enterprise device — barcode scanner, RFID reader, or BLE asset tag used in retail, warehousing, and logistics for inventory and staff tracking."
+    },
+    {
+      "name": "Honeywell Scanner",
+      "category": "other",
+      "threat": "info",
+      "description": "Honeywell Bluetooth barcode scanner used in retail, warehouse, and healthcare settings."
+    },
+    {
+      "name": "Datalogic Scanner",
+      "category": "other",
+      "threat": "info",
+      "description": "Datalogic Bluetooth barcode or RFID scanner used in retail checkout and inventory management."
+    },
+    {
+      "name": "Estimote Beacon",
+      "category": "other",
+      "threat": "low",
+      "description": "Estimote BLE proximity beacon deployed in retail stores, hotels, and venues for customer analytics and indoor positioning. Logs presence and movement of nearby devices."
+    },
+    {
+      "name": "Kontakt.io Beacon",
+      "category": "other",
+      "threat": "low",
+      "description": "Kontakt.io enterprise BLE beacon for indoor positioning, retail analytics, or asset tracking. Common in hospitals, offices, and airports."
+    },
+    {
+      "name": "Aruba BLE Beacon",
+      "category": "other",
+      "threat": "low",
+      "description": "Aruba Networks (HPE) BLE infrastructure beacon built into enterprise WiFi access points. Used for indoor location, proximity detection, and device tracking in offices and venues."
+    },
+    {
+      "name": "Cisco Meraki BLE Beacon",
+      "category": "other",
+      "threat": "low",
+      "description": "Cisco Meraki access point with integrated BLE beacon. Used in retail and enterprise environments for customer analytics and indoor positioning."
+    },
+    {
+      "name": "Electronic Shelf Label (ESL)",
+      "category": "other",
+      "threat": "info",
+      "description": "Electronic shelf label from SES-imagotag, Pricer, or Displaydata. Digital price tags in retail stores use BLE for price updates — passive display, not tracking customers."
+    },
+    {
+      "name": "Retail Loss Prevention Beacon",
+      "category": "other",
+      "threat": "low",
+      "description": "Loss prevention or anti-theft BLE beacon deployed at retail store entrances and exits. Detects tagged merchandise movement and logs device presence for security analytics."
+    },
+    {
+      "name": "Smart Luggage",
+      "category": "other",
+      "threat": "info",
+      "description": "Smart luggage with built-in Bluetooth tracker — Away, Tumi Alpha, Samsonite GeoTrakR, or Hartmann. Broadcasts location for owner tracking via companion app."
+    },
+    {
+      "name": "SITA Bag Tag",
+      "category": "tracker",
+      "threat": "info",
+      "description": "SITA WorldTracer or airline-issued BLE baggage tag for real-time luggage tracking throughout the airport and flight journey."
+    },
+    {
+      "name": "Airport / Venue Wayfinding Beacon",
+      "category": "other",
+      "threat": "low",
+      "description": "BLE wayfinding beacon deployed in airports, malls, stadiums, or transit hubs for indoor navigation. Detects your presence and can log movement through the venue for analytics."
+    },
+    {
+      "name": "Hospital RTLS Tag",
+      "category": "other",
+      "threat": "info",
+      "description": "Real-Time Location System (RTLS) BLE tag used in hospitals and clinics to track medical equipment (IV pumps, wheelchairs, crash carts) or staff badges."
+    },
+    {
+      "name": "Parking Sensor / Vehicle Beacon",
+      "category": "other",
+      "threat": "info",
+      "description": "BLE sensor in a parking space or vehicle — smart parking detection, toll transponder with BLE, or connected car module advertising telematics."
+    },
+    {
+      "name": "OBD-II Bluetooth Adapter",
+      "category": "other",
+      "threat": "low",
+      "description": "Bluetooth OBD-II diagnostic dongle plugged into a car's diagnostic port. Continuously broadcasts and may expose vehicle VIN or sensor data to anyone in range."
+    },
+    {
+      "name": "Hearing Aid / Cochlear Implant",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Bluetooth hearing aid or cochlear implant processor (Phonak, Oticon, Starkey, ReSound, Cochlear). MFi or ASHA protocol for direct iPhone or Android audio streaming."
+    },
+    {
+      "name": "Insulin Pump",
+      "category": "wearable",
+      "threat": "info",
+      "description": "Bluetooth-connected insulin pump (Omnipod 5, Tandem t:slim, Medtronic 780G). Communicates with CGM sensors and control apps."
+    },
+    {
+      "name": "AED (Defibrillator) Monitor",
+      "category": "other",
+      "threat": "info",
+      "description": "Automated External Defibrillator or cardiac monitor with BLE connectivity for device management and readiness reporting (Zoll, Physio-Control, Philips HeartStart)."
+    },
+    {
+      "name": "e-Bike / Scooter",
+      "category": "other",
+      "threat": "info",
+      "description": "Electric bicycle, e-scooter, or shared mobility vehicle with Bluetooth — Bosch eBike motor, Specialized TURBO, Segway, or Bird/Lime shared scooter."
+    },
+    {
+      "name": "Shared Scooter / Bike Share",
+      "category": "other",
+      "threat": "low",
+      "description": "Lime, Bird, Spin, or Citi Bike BLE beacon on a shared scooter or bicycle. Broadcasts location for fleet management and user unlock — also logs nearby device presence."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+name: Elucidate
+options:
+  bundleIdPrefix: com.subversivesoftware
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "15"
+  createIntermediateGroups: true
+
+targets:
+  Elucidate:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: Elucidate
+        excludes:
+          - "Resources/**"
+    resources:
+      - path: Elucidate/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.subversivesoftware.ElucidateApp
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Elucidate.entitlements
+        INFOPLIST_FILE: Info.plist
+        ENABLE_HARDENED_RUNTIME: YES
+    dependencies:
+      - sdk: CoreBluetooth.framework
+      - sdk: CoreLocation.framework
+      - sdk: CoreWLAN.framework
+      - sdk: MapKit.framework
+      - sdk: UserNotifications.framework
