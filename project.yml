@@ -1,4 +1,4 @@
-name: Elucidate
+name: Survey
 options:
   bundleIdPrefix: com.subversivesoftware
   deploymentTarget:
@@ -7,23 +7,23 @@ options:
   createIntermediateGroups: true
 
 targets:
-  Elucidate:
+  Survey:
     type: application
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - path: Elucidate
+      - path: Survey
         excludes:
           - "Resources/**"
     resources:
-      - path: Elucidate/Resources
+      - path: Survey/Resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.subversivesoftware.ElucidateApp
+        PRODUCT_BUNDLE_IDENTIFIER: com.subversivesoftware.SurveyApp
         SWIFT_VERSION: "5.0"
         MACOSX_DEPLOYMENT_TARGET: "14.0"
         CODE_SIGN_STYLE: Automatic
-        CODE_SIGN_ENTITLEMENTS: Elucidate.entitlements
+        CODE_SIGN_ENTITLEMENTS: Survey.entitlements
         INFOPLIST_FILE: Info.plist
         ENABLE_HARDENED_RUNTIME: YES
     dependencies:

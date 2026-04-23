@@ -126,7 +126,7 @@ struct SettingsTabView: View {
                 }
 
                 Section("About") {
-                    LabeledContent("App", value: "Elucidate")
+                    LabeledContent("App", value: "Survey")
                     LabeledContent("Version", value: "1.0.0")
                     LabeledContent("Purpose", value: "Privacy Awareness")
 
@@ -196,8 +196,8 @@ struct SettingsTabView: View {
 
             let panel = NSSavePanel()
             panel.allowedContentTypes = [.json]
-            panel.nameFieldStringValue = "elucidate_export.json"
-            panel.title = "Export Elucidate Data"
+            panel.nameFieldStringValue = "survey_export.json"
+            panel.title = "Export Survey Data"
             panel.begin { response in
                 if response == .OK, let url = panel.url {
                     try? data.write(to: url)
@@ -226,7 +226,7 @@ struct OnboardingView: View {
     @State private var currentPage = 0
 
     private let pages: [(icon: String, title: String, description: String)] = [
-        ("shield.checkered", "Welcome to Elucidate",
+        ("shield.checkered", "Welcome to Survey",
          "Understand how your computer reveals information about you through Bluetooth, location, and WiFi."),
         ("antenna.radiowaves.left.and.right", "Bluetooth Scanning",
          "Detect nearby smart glasses, trackers, and other Bluetooth devices that may affect your privacy."),

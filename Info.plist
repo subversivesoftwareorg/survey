@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIdentifier</key>
-    <string>com.subversivesoftware.ElucidateApp</string>
+    <string>com.subversivesoftware.SurveyApp</string>
     <key>CFBundleName</key>
-    <string>Elucidate</string>
+    <string>Survey</string>
     <key>CFBundleVersion</key>
     <string>1</string>
     <key>CFBundleShortVersionString</key>
@@ -17,10 +17,10 @@
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>Elucidate scans for nearby Bluetooth devices to help you understand your privacy exposure from devices like smart glasses and trackers.</string>
+    <string>Survey scans for nearby Bluetooth devices to help you understand your privacy exposure from devices like smart glasses and trackers.</string>
     <key>NSLocationUsageDescription</key>
-    <string>Elucidate uses your location to show you what apps with location permissions can see about your movements.</string>
+    <string>Survey uses your location to show you what apps with location permissions can see about your movements.</string>
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>Elucidate uses your location to show you what apps with location permissions can see about your movements.</string>
+    <string>Survey uses your location to show you what apps with location permissions can see about your movements.</string>
 </dict>
 </plist>

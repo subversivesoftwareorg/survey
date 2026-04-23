@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct ElucidateApp: App {
+struct SurveyApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             DetectedDevice.self,

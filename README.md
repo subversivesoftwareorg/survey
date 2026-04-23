@@ -1,10 +1,10 @@
-# Elucidate
+# Survey
 
 A macOS privacy awareness tool that shows you what your computer reveals about itself through Bluetooth, WiFi, and location services — in real time.
 
 ## What it does
 
-Most computers continuously broadcast information that nearby devices, networks, and observers can collect without your knowledge. Elucidate makes this visible:
+Most computers continuously broadcast information that nearby devices, networks, and observers can collect without your knowledge. Survey makes this visible:
 
 - **Bluetooth** — Scans for nearby BLE devices and identifies them by type (smart glasses, trackers, wearables, computers, IoT devices). Alerts on high-risk devices like AirTags and surveillance hardware.
 - **WiFi** — Analyzes your current network connection, fingerprints the access point type (home router, corporate, hotspot, transit, etc.), grades the encryption, scans nearby networks, and audits the list of networks your Mac will silently auto-join.
@@ -26,12 +26,12 @@ Most computers continuously broadcast information that nearby devices, networks,
 git clone <repo>
 cd elucidate.app
 xcodegen generate
-open Elucidate.xcodeproj
+open Survey.xcodeproj
 ```
 
 Build and run. The first launch shows a brief onboarding walkthrough. Grant Bluetooth and Location permissions when prompted — both are needed for full functionality.
 
-> The app sandbox is disabled in `Elucidate.entitlements` to allow CoreWLAN access during development. Re-enable it before any App Store submission.
+> The app sandbox is disabled in `Survey.entitlements` to allow CoreWLAN access during development. Re-enable it before any App Store submission.
 
 ---
 
@@ -40,9 +40,9 @@ Build and run. The first launch shows a brief onboarding walkthrough. Grant Blue
 The project follows a straightforward service/view split using SwiftUI + `@Observable` (Swift 5.9 observation framework) and SwiftData for persistence.
 
 ```
-Elucidate/
+Survey/
 ├── App/
-│   └── ElucidateApp.swift          # App entry point, SwiftData container
+│   └── SurveyApp.swift          # App entry point, SwiftData container
 ├── Models/                         # SwiftData persistent models
 │   ├── DetectedDevice.swift        # BLE device record
 │   ├── NetworkRecord.swift         # WiFi connection record
