@@ -15,8 +15,8 @@ targets:
       - path: Survey
         excludes:
           - "Resources/**"
-    resources:
       - path: Survey/Resources
+        type: resource
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.subversivesoftware.SurveyApp
@@ -26,6 +26,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Survey.entitlements
         INFOPLIST_FILE: Info.plist
         ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     dependencies:
       - sdk: CoreBluetooth.framework
       - sdk: CoreLocation.framework

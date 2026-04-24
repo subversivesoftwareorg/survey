@@ -10,25 +10,70 @@ struct BluetoothDashboardView: View {
                 statusSection
                 if scanner.isScanning {
                     scanResultsSection
+                } else if scanner.discoveredDevices.isEmpty {
+                    startScanSection
                 }
             }
             .navigationTitle("Bluetooth")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button {
-                        if scanner.isScanning {
-                            scanner.stopScanning()
-                        } else {
-                            scanner.startScanning()
+                    if scanner.isScanning || !scanner.discoveredDevices.isEmpty {
+                        Button {
+                            if scanner.isScanning {
+                                scanner.stopScanning()
+                            } else {
+                                scanner.startScanning()
+                            }
+                        } label: {
+                            Image(systemName: scanner.isScanning ? "stop.circle.fill" : "play.circle.fill")
+                                .font(.title2)
                         }
-                    } label: {
-                        Image(systemName: scanner.isScanning ? "stop.circle.fill" : "play.circle.fill")
-                            .font(.title2)
                     }
                 }
             }
         }
     }
+
+    // MARK: Prominent start CTA
+
+    @ViewBuilder
+    private var startScanSection: some View {
+        Section {
+            VStack(spacing: 16) {
+                Spacer().frame(height: 8)
+                Image(systemName: "antenna.radiowaves.left.and.right")
+                    .font(.system(size: 48))
+                    .foregroundStyle(.blue)
+
+                Text("Scan for Nearby Devices")
+                    .font(.title3)
+                    .fontWeight(.semibold)
+
+                Text("Discover Bluetooth devices around you — smart glasses, trackers, wearables, computers, and more.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 16)
+
+                Button {
+                    scanner.startScanning()
+                } label: {
+                    Text("Start Scanning")
+                        .font(.headline)
+                        .frame(maxWidth: 240)
+                        .padding(.vertical, 10)
+                        .background(.blue)
+                        .foregroundStyle(.white)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+                Spacer().frame(height: 8)
+            }
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    // MARK: Status
 
     @ViewBuilder
     private var statusSection: some View {
@@ -48,7 +93,7 @@ struct BluetoothDashboardView: View {
                     .foregroundStyle(.secondary)
             }
 
-            if scanner.isScanning {
+            if scanner.isScanning || !scanner.discoveredDevices.isEmpty {
                 HStack {
                     Label("Devices Found", systemImage: "number")
                     Spacer()
@@ -72,9 +117,11 @@ struct BluetoothDashboardView: View {
         }
     }
 
+    // MARK: Scan results
+
     @ViewBuilder
     private var scanResultsSection: some View {
-        if scanner.discoveredDevices.isEmpty {
+        if scanner.displayDevices.isEmpty {
             Section {
                 HStack {
                     Spacer()
@@ -89,7 +136,7 @@ struct BluetoothDashboardView: View {
                 .padding(.vertical, 8)
             }
         } else {
-            ForEach(scanner.devicesByCategory, id: \.0) { category, devices in
+            ForEach(scanner.displayDevices, id: \.0) { category, devices in
                 Section {
                     ForEach(devices) { device in
                         NavigationLink(destination: DeviceDetailView(device: device)) {
@@ -114,20 +161,39 @@ struct BluetoothDashboardView: View {
     }
 }
 
+// MARK: - Device Row
+
 private struct DeviceRowView: View {
     let device: DiscoveredPeripheral
 
     var body: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text(device.displayName)
                     .font(.body)
                     .fontWeight(device.classification?.threatLevel == .high ? .semibold : .regular)
 
-                if let name = device.name, name != device.displayName {
-                    Text(name)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                HStack(spacing: 8) {
+                    if let mfr = device.manufacturer {
+                        Text(mfr)
+                            .font(.caption)
+                            .foregroundStyle(.blue)
+                    }
+
+                    if let name = device.name,
+                       name != device.displayName,
+                       name != device.manufacturer {
+                        Text(name)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                if let desc = device.classification?.description {
+                    Text(desc)
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                        .lineLimit(1)
                 }
             }
 

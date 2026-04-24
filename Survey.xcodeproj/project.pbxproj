@@ -7,10 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		046BE25BAE4BECEBB678CC85 /* suspicious_ssids.json in Resources */ = {isa = PBXBuildFile; fileRef = 895645510B07EBFF29E3CFF2 /* suspicious_ssids.json */; };
 		0AC5685D47B2C0F38C9CFA2E /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEF5188BE3D6DC369CB426CF /* MainTabView.swift */; };
 		0D4B327F45881979F1D74218 /* TrackingScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC3F306FF11FB0815A3DA35 /* TrackingScoreView.swift */; };
 		12A4CE160D2D3910780B5CE8 /* WiFiDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52E3F337FB1DC02C2B3E08C /* WiFiDashboardView.swift */; };
 		146658DDDE4E51B964EE7655 /* NearbyNetworksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19161170930597F87378E80 /* NearbyNetworksView.swift */; };
+		1ED7BD0B5F6C6477C4DD3FF7 /* ap_fingerprint_patterns.json in Resources */ = {isa = PBXBuildFile; fileRef = 7ADA4EDFB934D58D1173D7FB /* ap_fingerprint_patterns.json */; };
 		278E790C741BD41750C08AD1 /* ProximityIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB2AA68C89F6CBFB37BDD85 /* ProximityIndicator.swift */; };
 		2C1C611397B61C56E541AD32 /* ThreatAssessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A165BD51AEE54C5C4ED526B9 /* ThreatAssessor.swift */; };
 		306082DF8F858E686A650C09 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F87C2D2064043CFEBE0DA257 /* UserNotifications.framework */; };
@@ -24,6 +26,8 @@
 		64FD4E2A0B1472D0EB8AD5A5 /* LocationHistoryMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D490287D68D620A09D8948 /* LocationHistoryMapView.swift */; };
 		65B36AAAF440213B5B6C1ACE /* DeviceClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 759278342878A4EBCC8AA894 /* DeviceClassifier.swift */; };
 		71295BDDD46384CC83ECEEE6 /* PrivacyScorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC9E8C45639F80A89DBC3FB /* PrivacyScorer.swift */; };
+		72E1AFF7439730CCA4BEFEFF /* ble_signatures.json in Resources */ = {isa = PBXBuildFile; fileRef = 562E5198D96C29A664F157EE /* ble_signatures.json */; };
+		860793DBD71B82557405CA47 /* ble_manufacturers.json in Resources */ = {isa = PBXBuildFile; fileRef = BBFD44603BA56D0D47E12238 /* ble_manufacturers.json */; };
 		87F4D8D9DE4803CC2A691EA9 /* SettingsGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70AAE8A44C7B408776240C2A /* SettingsGuide.swift */; };
 		927C30CCBA21B25B8D26733D /* LocationTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47AC87700C79B984BF5CC20E /* LocationTracker.swift */; };
 		96E21083EB37A840F56CA61A /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D436C2AA6C8CE6B5ADB66F54 /* CoreLocation.framework */; };
@@ -35,6 +39,8 @@
 		BE4544B7E38FEFAA027A16FE /* LocationDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EE4D2A90D245CC750E8002 /* LocationDashboardView.swift */; };
 		C06A5267206E07FBE90ADEBC /* Data+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22666771C779CCFD5C0C0ED8 /* Data+Hex.swift */; };
 		C824B687F50E2D46F76A0874 /* OUIDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5C04902E9C93BCFA5B8DEC /* OUIDatabase.swift */; };
+		CA4FEDFAF57EDF71018639D2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5C9A702BFD0768D984EC18D5 /* Assets.xcassets */; };
+		CB90DFA1DD7D9BB741A612AD /* oui_database.json in Resources */ = {isa = PBXBuildFile; fileRef = D14BD1300B942D5FC19AC7BE /* oui_database.json */; };
 		D176485BB240D2AD94DD5BC3 /* NetworkDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8DFA2EE4A70FC034CB46BA0 /* NetworkDetailView.swift */; };
 		DF9659267F59CB23A8E3AA87 /* WiFiAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 369C8CD1E105E4320612F07B /* WiFiAnalyzer.swift */; };
 		E10A3B209A528DAD393A7C19 /* SignatureDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0283C7FA9A687454071E7872 /* SignatureDatabase.swift */; };
@@ -56,20 +62,26 @@
 		472725634C91D9B079164AB9 /* BLEScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEScanner.swift; sourceTree = "<group>"; };
 		47AC87700C79B984BF5CC20E /* LocationTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationTracker.swift; sourceTree = "<group>"; };
 		49924E4FFB2A6846EE90CB4B /* Survey.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Survey.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		562E5198D96C29A664F157EE /* ble_signatures.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ble_signatures.json; sourceTree = "<group>"; };
+		5C9A702BFD0768D984EC18D5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		62BF212DB2DCCCFDDE5FE5B6 /* LocationSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSnapshot.swift; sourceTree = "<group>"; };
 		70AAE8A44C7B408776240C2A /* SettingsGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsGuide.swift; sourceTree = "<group>"; };
 		759278342878A4EBCC8AA894 /* DeviceClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceClassifier.swift; sourceTree = "<group>"; };
+		7ADA4EDFB934D58D1173D7FB /* ap_fingerprint_patterns.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ap_fingerprint_patterns.json; sourceTree = "<group>"; };
+		895645510B07EBFF29E3CFF2 /* suspicious_ssids.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = suspicious_ssids.json; sourceTree = "<group>"; };
 		8EDCEF53CE43C7DF88A38181 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		9BB2AA68C89F6CBFB37BDD85 /* ProximityIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProximityIndicator.swift; sourceTree = "<group>"; };
 		A165BD51AEE54C5C4ED526B9 /* ThreatAssessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreatAssessor.swift; sourceTree = "<group>"; };
 		A5D92A004053EEBA9988800A /* DetectedDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectedDevice.swift; sourceTree = "<group>"; };
 		B52E3F337FB1DC02C2B3E08C /* WiFiDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiDashboardView.swift; sourceTree = "<group>"; };
 		B5D49A3FB399B1AEB19E4057 /* RiskBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiskBadge.swift; sourceTree = "<group>"; };
+		BBFD44603BA56D0D47E12238 /* ble_manufacturers.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ble_manufacturers.json; sourceTree = "<group>"; };
 		BC5B0935955CEE0B2DFFBE9B /* DeviceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceListView.swift; sourceTree = "<group>"; };
 		BEE70DD3599F028EC9E12272 /* DeviceDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceDetailView.swift; sourceTree = "<group>"; };
 		CCB28CDBF8AF1891E36DFA75 /* NetworkHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkHistoryView.swift; sourceTree = "<group>"; };
 		CD5E3E45D4FF8A1635CB7E52 /* SavedNetworksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedNetworksView.swift; sourceTree = "<group>"; };
 		CFC9E8C45639F80A89DBC3FB /* PrivacyScorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyScorer.swift; sourceTree = "<group>"; };
+		D14BD1300B942D5FC19AC7BE /* oui_database.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = oui_database.json; sourceTree = "<group>"; };
 		D19161170930597F87378E80 /* NearbyNetworksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyNetworksView.swift; sourceTree = "<group>"; };
 		D436C2AA6C8CE6B5ADB66F54 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
 		D8DFA2EE4A70FC034CB46BA0 /* NetworkDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkDetailView.swift; sourceTree = "<group>"; };
@@ -107,6 +119,19 @@
 				70AAE8A44C7B408776240C2A /* SettingsGuide.swift */,
 			);
 			path = Location;
+			sourceTree = "<group>";
+		};
+		1629A7FC1CDE25314C9299F0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7ADA4EDFB934D58D1173D7FB /* ap_fingerprint_patterns.json */,
+				5C9A702BFD0768D984EC18D5 /* Assets.xcassets */,
+				BBFD44603BA56D0D47E12238 /* ble_manufacturers.json */,
+				562E5198D96C29A664F157EE /* ble_signatures.json */,
+				D14BD1300B942D5FC19AC7BE /* oui_database.json */,
+				895645510B07EBFF29E3CFF2 /* suspicious_ssids.json */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		1B3F515D6F753C72C020D494 /* Views */ = {
@@ -216,6 +241,7 @@
 				6993A4D3D07909591D9F1BAD /* App */,
 				3315FBB6B885FD918B5EB3F5 /* Extensions */,
 				CBB002CBC999344B3D2140F6 /* Models */,
+				1629A7FC1CDE25314C9299F0 /* Resources */,
 				FC5DB6EC00BC30A0392B633C /* Services */,
 				1B3F515D6F753C72C020D494 /* Views */,
 			);
@@ -269,6 +295,7 @@
 			buildConfigurationList = 92C0E02BDF2B11A44FB6CEE3 /* Build configuration list for PBXNativeTarget "Survey" */;
 			buildPhases = (
 				1A3C2C2CE9A2E2A4092BEFDA /* Sources */,
+				4773642E325107803168F664 /* Resources */,
 				FF76644469CE368D62BA827C /* Frameworks */,
 			);
 			buildRules = (
@@ -314,6 +341,22 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4773642E325107803168F664 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA4FEDFAF57EDF71018639D2 /* Assets.xcassets in Resources */,
+				1ED7BD0B5F6C6477C4DD3FF7 /* ap_fingerprint_patterns.json in Resources */,
+				860793DBD71B82557405CA47 /* ble_manufacturers.json in Resources */,
+				72E1AFF7439730CCA4BEFEFF /* ble_signatures.json in Resources */,
+				CB90DFA1DD7D9BB741A612AD /* oui_database.json in Resources */,
+				046BE25BAE4BECEBB678CC85 /* suspicious_ssids.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1A3C2C2CE9A2E2A4092BEFDA /* Sources */ = {

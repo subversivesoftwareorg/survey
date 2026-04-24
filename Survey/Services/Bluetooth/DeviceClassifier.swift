@@ -12,6 +12,7 @@ struct ClassificationResult {
         case manufacturerDataPrefix
         case companyID
         case serviceUUID
+        case namePattern
         case localName
     }
 }
@@ -25,7 +26,7 @@ final class DeviceClassifier {
     }
 
     /// Classify a BLE peripheral based on advertisement data.
-    /// Priority: manufacturer data prefix > company ID > service UUID > local name
+    /// Priority: manufacturer data prefix > company ID > service UUID > name pattern > local name
     func classify(
         manufacturerData: Data?,
         serviceUUIDs: [CBUUID]?,
@@ -84,9 +85,28 @@ final class DeviceClassifier {
             }
         }
 
-        // Priority 4: Local name match (fuzzy)
-        if let name = localName?.lowercased() {
+        // Priority 4: Name pattern match (explicit patterns from signature)
+        if let name = localName?.lowercased(), !name.isEmpty {
             for sig in signatureDB.signatures {
+                guard let patterns = sig.namePatterns else { continue }
+                for pattern in patterns {
+                    if name.contains(pattern.lowercased()) {
+                        return ClassificationResult(
+                            signatureName: sig.name,
+                            category: sig.deviceCategory,
+                            threatLevel: sig.threatLevel,
+                            description: sig.description,
+                            matchType: .namePattern
+                        )
+                    }
+                }
+            }
+
+            // Priority 5: Fuzzy local name match (legacy — signatures without namePatterns)
+            for sig in signatureDB.signatures {
+                guard sig.namePatterns == nil,
+                      sig.companyIDs == nil || sig.companyIDs!.isEmpty,
+                      sig.serviceUUIDs == nil || sig.serviceUUIDs!.isEmpty else { continue }
                 let sigNameLower = sig.name.lowercased()
                 if name.contains(sigNameLower) || sigNameLower.contains(name) {
                     return ClassificationResult(

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1B2A"/>
+      <stop offset="100%" stop-color="#1B2D45"/>
+    </linearGradient>
+    <linearGradient id="glow2" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#00B4D8"/>
+      <stop offset="100%" stop-color="#0077B6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg2)"/>
+
+  <!-- Signal wave arcs (broadcasting from antenna tip) -->
+  <path d="M160,160 A136,136 0 0,1 352,160" fill="none" stroke="#00B4D8" stroke-width="3" stroke-opacity="0.2" stroke-linecap="round"/>
+  <path d="M185,190 A100,100 0 0,1 327,190" fill="none" stroke="#00B4D8" stroke-width="3" stroke-opacity="0.35" stroke-linecap="round"/>
+  <path d="M210,218 A65,65 0 0,1 302,218" fill="none" stroke="#00B4D8" stroke-width="3.5" stroke-opacity="0.55" stroke-linecap="round"/>
+  <path d="M232,242 A34,34 0 0,1 280,242" fill="none" stroke="#00B4D8" stroke-width="4" stroke-opacity="0.8" stroke-linecap="round"/>
+
+  <!-- Antenna mast -->
+  <line x1="256" y1="256" x2="256" y2="410" stroke="url(#glow2)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Antenna tip (broadcast point) -->
+  <circle cx="256" cy="256" r="10" fill="#00B4D8"/>
+  <circle cx="256" cy="256" r="18" fill="#00B4D8" opacity="0.2"/>
+
+  <!-- Antenna base -->
+  <line x1="216" y1="410" x2="296" y2="410" stroke="url(#glow2)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Small cross-bar on mast -->
+  <line x1="232" y1="340" x2="280" y2="340" stroke="#00B4D8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.6"/>
+
+  <!-- Detected device dots floating in the signal field -->
+  <circle cx="175" cy="170" r="5" fill="#FF6B6B" opacity="0.85"/>
+  <circle cx="338" cy="155" r="4" fill="#FFD93D" opacity="0.8"/>
+  <circle cx="150" cy="220" r="3.5" fill="#6BCB77" opacity="0.75"/>
+  <circle cx="355" cy="210" r="4" fill="#6BCB77" opacity="0.75"/>
+  <circle cx="320" cy="120" r="3" fill="#4D96FF" opacity="0.6"/>
+
+  <!-- "SURVEY" text -->
+  <text x="256" y="475" text-anchor="middle" font-family="SF Pro Display, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="36" letter-spacing="6" fill="#FFFFFF" opacity="0.9">SURVEY</text>
+</svg>

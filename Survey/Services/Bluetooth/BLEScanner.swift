@@ -6,26 +6,16 @@ import UserNotifications
 final class BLEScanner: NSObject {
     private var centralManager: CBCentralManager?
     private let classifier: DeviceClassifier
+    private let signatureDB: SignatureDatabase
 
     private(set) var isScanning = false
     private(set) var bluetoothState: CBManagerState = .unknown
     private(set) var discoveredDevices: [String: DiscoveredPeripheral] = [:]
 
-    var sortedDevices: [DiscoveredPeripheral] {
-        discoveredDevices.values.sorted { lhs, rhs in
-            if lhs.classification?.threatLevel != rhs.classification?.threatLevel {
-                return (lhs.classification?.threatLevel ?? .info) < (rhs.classification?.threatLevel ?? .info)
-            }
-            return lhs.rssi > rhs.rssi
-        }
-    }
-
-    var devicesByCategory: [(DeviceCategory, [DiscoveredPeripheral])] {
-        let grouped = Dictionary(grouping: sortedDevices) { device in
-            device.classification?.category ?? .other
-        }
-        return grouped.sorted { $0.key.sortOrder < $1.key.sortOrder }
-    }
+    /// Cached display list — updated every few seconds to prevent jitter from RSSI changes.
+    private(set) var displayDevices: [(DeviceCategory, [DiscoveredPeripheral])] = []
+    private var refreshTimer: Timer?
+    private static let refreshInterval: TimeInterval = 3.0
 
     var highThreatCount: Int {
         discoveredDevices.values.filter {
@@ -35,6 +25,7 @@ final class BLEScanner: NSObject {
 
     init(classifier: DeviceClassifier) {
         self.classifier = classifier
+        self.signatureDB = classifier.signatureDB
         super.init()
     }
 
@@ -49,11 +40,16 @@ final class BLEScanner: NSObject {
     func stopScanning() {
         centralManager?.stopScan()
         isScanning = false
+        stopRefreshTimer()
+        refreshDisplayList()
     }
 
     func clearDevices() {
         discoveredDevices.removeAll()
+        displayDevices = []
     }
+
+    // MARK: Private
 
     private func beginScan() {
         guard bluetoothState == .poweredOn else { return }
@@ -62,6 +58,32 @@ final class BLEScanner: NSObject {
             options: [CBCentralManagerScanOptionAllowDuplicatesKey: true]
         )
         isScanning = true
+        startRefreshTimer()
+    }
+
+    private func startRefreshTimer() {
+        refreshTimer?.invalidate()
+        // Do an immediate first refresh so newly-discovered devices appear quickly
+        refreshDisplayList()
+        refreshTimer = Timer.scheduledTimer(withTimeInterval: Self.refreshInterval, repeats: true) { [weak self] _ in
+            self?.refreshDisplayList()
+        }
+    }
+
+    private func stopRefreshTimer() {
+        refreshTimer?.invalidate()
+        refreshTimer = nil
+    }
+
+    private func refreshDisplayList() {
+        let sorted = discoveredDevices.values.sorted { lhs, rhs in
+            if lhs.classification?.threatLevel != rhs.classification?.threatLevel {
+                return (lhs.classification?.threatLevel ?? .info) < (rhs.classification?.threatLevel ?? .info)
+            }
+            return lhs.rssi > rhs.rssi
+        }
+        let grouped = Dictionary(grouping: sorted) { $0.classification?.category ?? .other }
+        displayDevices = grouped.sorted { $0.key.sortOrder < $1.key.sortOrder }
     }
 
     private func sendNotification(for device: DiscoveredPeripheral) {
@@ -109,11 +131,15 @@ extension BLEScanner: CBCentralManagerDelegate {
 
         let companyID = manufacturerData?.companyID
         let mfgHex = manufacturerData?.hexString
+        let manufacturer = companyID.flatMap { signatureDB.manufacturerName(forCompanyID: $0) }
 
         if let existing = discoveredDevices[id] {
             existing.rssi = RSSI.intValue
             existing.lastSeen = .now
             existing.name = localName ?? peripheral.name ?? existing.name
+            if manufacturer != nil && existing.manufacturer == nil {
+                existing.manufacturer = manufacturer
+            }
             if classification != nil && existing.classification == nil {
                 existing.classification = classification
                 sendNotification(for: existing)
@@ -124,6 +150,7 @@ extension BLEScanner: CBCentralManagerDelegate {
                 name: localName ?? peripheral.name,
                 rssi: RSSI.intValue,
                 companyID: companyID,
+                manufacturer: manufacturer,
                 manufacturerDataHex: mfgHex,
                 serviceUUIDs: serviceUUIDs?.map { $0.uuidString } ?? [],
                 classification: classification,
@@ -132,6 +159,8 @@ extension BLEScanner: CBCentralManagerDelegate {
             )
             discoveredDevices[id] = device
             sendNotification(for: device)
+            // Trigger an immediate display refresh for new devices
+            refreshDisplayList()
         }
     }
 }
@@ -142,6 +171,7 @@ final class DiscoveredPeripheral: Identifiable {
     var name: String?
     var rssi: Int
     var companyID: UInt16?
+    var manufacturer: String?
     var manufacturerDataHex: String?
     var serviceUUIDs: [String]
     var classification: ClassificationResult?
@@ -153,6 +183,7 @@ final class DiscoveredPeripheral: Identifiable {
         name: String?,
         rssi: Int,
         companyID: UInt16?,
+        manufacturer: String?,
         manufacturerDataHex: String?,
         serviceUUIDs: [String],
         classification: ClassificationResult?,
@@ -163,6 +194,7 @@ final class DiscoveredPeripheral: Identifiable {
         self.name = name
         self.rssi = rssi
         self.companyID = companyID
+        self.manufacturer = manufacturer
         self.manufacturerDataHex = manufacturerDataHex
         self.serviceUUIDs = serviceUUIDs
         self.classification = classification

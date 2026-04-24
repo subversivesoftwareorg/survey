@@ -21,6 +21,9 @@ struct DeviceDetailView: View {
             if let name = device.name {
                 LabeledContent("Advertised Name", value: name)
             }
+            if let manufacturer = device.manufacturer {
+                LabeledContent("Manufacturer", value: manufacturer)
+            }
             if let classification = device.classification {
                 LabeledContent("Matched Signature", value: classification.signatureName)
                 HStack {
@@ -61,7 +64,10 @@ struct DeviceDetailView: View {
                 .font(.body)
                 .foregroundStyle(.secondary)
 
-            LabeledContent("Match Method", value: classification.matchType.rawValue.replacingOccurrences(of: "manufacturerDataPrefix", with: "Manufacturer Data").replacingOccurrences(of: "companyID", with: "Company ID").replacingOccurrences(of: "serviceUUID", with: "Service UUID").replacingOccurrences(of: "localName", with: "Device Name"))
+            LabeledContent("Match Method") {
+                Text(matchMethodLabel(classification.matchType))
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -72,7 +78,12 @@ struct DeviceDetailView: View {
                 .font(.caption)
 
             if let companyID = device.companyID {
-                LabeledContent("Company ID", value: String(format: "0x%04X", companyID))
+                let hex = String(format: "0x%04X", companyID)
+                if let mfr = device.manufacturer {
+                    LabeledContent("Company ID", value: "\(mfr) (\(hex))")
+                } else {
+                    LabeledContent("Company ID", value: hex)
+                }
             }
 
             if let mfgData = device.manufacturerDataHex {
@@ -94,6 +105,16 @@ struct DeviceDetailView: View {
                     }
                 }
             }
+        }
+    }
+
+    private func matchMethodLabel(_ type: ClassificationResult.MatchType) -> String {
+        switch type {
+        case .manufacturerDataPrefix: "Manufacturer Data"
+        case .companyID: "Company ID"
+        case .serviceUUID: "Service UUID"
+        case .namePattern: "Name Pattern"
+        case .localName: "Device Name"
         }
     }
 }

@@ -6,6 +6,7 @@ struct BLESignature: Codable {
     let threat: String
     let companyIDs: [String]?
     let manufacturerDataPrefix: String?
+    let namePatterns: [String]?
     let serviceUUIDs: [String]?
     let description: String
 
@@ -30,13 +31,22 @@ struct SignatureFile: Codable {
     let signatures: [BLESignature]
 }
 
+// MARK: - Manufacturer lookup
+
+private struct ManufacturerFile: Codable {
+    let version: String
+    let manufacturers: [String: String]
+}
+
 @Observable
 final class SignatureDatabase {
     private(set) var signatures: [BLESignature] = []
     private(set) var isLoaded = false
+    private var manufacturerMap: [UInt16: String] = [:]
 
     init() {
         loadSignatures()
+        loadManufacturers()
     }
 
     func loadSignatures() {
@@ -67,5 +77,27 @@ final class SignatureDatabase {
 
     func signatures(forCategory category: DeviceCategory) -> [BLESignature] {
         signatures.filter { $0.deviceCategory == category }
+    }
+
+    /// Look up manufacturer name from BLE company ID.
+    func manufacturerName(forCompanyID companyID: UInt16) -> String? {
+        manufacturerMap[companyID]
+    }
+
+    private func loadManufacturers() {
+        guard let url = Bundle.main.url(
+            forResource: "ble_manufacturers",
+            withExtension: "json"
+        ) else { return }
+
+        guard let data = try? Data(contentsOf: url),
+              let file = try? JSONDecoder().decode(ManufacturerFile.self, from: data) else { return }
+
+        for (hex, name) in file.manufacturers {
+            let cleaned = hex.hasPrefix("0x") ? String(hex.dropFirst(2)) : hex
+            if let id = UInt16(cleaned, radix: 16) {
+                manufacturerMap[id] = name
+            }
+        }
     }
 }
