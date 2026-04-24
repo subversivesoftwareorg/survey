@@ -12,6 +12,7 @@ struct MainTabView: View {
     @State private var ouiDatabase = OUIDatabase()
     @State private var threatAssessor = ThreatAssessor()
     @State private var apFingerprinter = APFingerprinter()
+    @State private var sdrDevice = RTLSDRDevice()
     @State private var selectedTab = 0
     @State private var showOnboarding = false
 
@@ -50,11 +51,18 @@ struct MainTabView: View {
                         .environment(threatAssessor)
                         .environment(apFingerprinter)
 
+                    SDRDashboardView()
+                        .tabItem {
+                            Label("SDR", systemImage: "waveform")
+                        }
+                        .tag(3)
+                        .environment(sdrDevice)
+
                     SettingsTabView()
                         .tabItem {
                             Label("Settings", systemImage: "gearshape.fill")
                         }
-                        .tag(3)
+                        .tag(4)
                         .environment(scanner)
                         .environment(locationTracker)
                 }

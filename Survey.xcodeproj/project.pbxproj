@@ -10,11 +10,13 @@
 		046BE25BAE4BECEBB678CC85 /* suspicious_ssids.json in Resources */ = {isa = PBXBuildFile; fileRef = 895645510B07EBFF29E3CFF2 /* suspicious_ssids.json */; };
 		0AC5685D47B2C0F38C9CFA2E /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEF5188BE3D6DC369CB426CF /* MainTabView.swift */; };
 		0D4B327F45881979F1D74218 /* TrackingScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC3F306FF11FB0815A3DA35 /* TrackingScoreView.swift */; };
+		129DDA87CE421B1353DA9053 /* SDRDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2477E1AEFE25D0FF6D02AABB /* SDRDashboardView.swift */; };
 		12A4CE160D2D3910780B5CE8 /* WiFiDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52E3F337FB1DC02C2B3E08C /* WiFiDashboardView.swift */; };
 		146658DDDE4E51B964EE7655 /* NearbyNetworksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19161170930597F87378E80 /* NearbyNetworksView.swift */; };
 		1ED7BD0B5F6C6477C4DD3FF7 /* ap_fingerprint_patterns.json in Resources */ = {isa = PBXBuildFile; fileRef = 7ADA4EDFB934D58D1173D7FB /* ap_fingerprint_patterns.json */; };
 		278E790C741BD41750C08AD1 /* ProximityIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB2AA68C89F6CBFB37BDD85 /* ProximityIndicator.swift */; };
 		2C1C611397B61C56E541AD32 /* ThreatAssessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A165BD51AEE54C5C4ED526B9 /* ThreatAssessor.swift */; };
+		2C57788C038A46A858B00155 /* RTLSDRDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE136C21B8462DDA594FEC3 /* RTLSDRDevice.swift */; };
 		306082DF8F858E686A650C09 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F87C2D2064043CFEBE0DA257 /* UserNotifications.framework */; };
 		3DC8E40503DA1A2F68FCB02C /* DeviceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEE70DD3599F028EC9E12272 /* DeviceDetailView.swift */; };
 		42B40A1DE391093E2B5CF47C /* NetworkRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCFEA6A56D4F582A582768ED /* NetworkRecord.swift */; };
@@ -23,10 +25,12 @@
 		53C390F8D4F8832F501DB166 /* BluetoothDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31A998F7B40771082EAB6ABC /* BluetoothDashboardView.swift */; };
 		5B11103D6485AD8028CF36DB /* NetworkHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCB28CDBF8AF1891E36DFA75 /* NetworkHistoryView.swift */; };
 		5FA8304A6BBAB0D0A2180744 /* BLEScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 472725634C91D9B079164AB9 /* BLEScanner.swift */; };
+		6218DA66DB481D07EF3EFD16 /* SDRHelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBBAEDAE492361859A9FE19 /* SDRHelpView.swift */; };
 		64FD4E2A0B1472D0EB8AD5A5 /* LocationHistoryMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D490287D68D620A09D8948 /* LocationHistoryMapView.swift */; };
 		65B36AAAF440213B5B6C1ACE /* DeviceClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 759278342878A4EBCC8AA894 /* DeviceClassifier.swift */; };
 		71295BDDD46384CC83ECEEE6 /* PrivacyScorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC9E8C45639F80A89DBC3FB /* PrivacyScorer.swift */; };
 		72E1AFF7439730CCA4BEFEFF /* ble_signatures.json in Resources */ = {isa = PBXBuildFile; fileRef = 562E5198D96C29A664F157EE /* ble_signatures.json */; };
+		76297AF4945AB171EAD20DD9 /* SDRAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9D0F21D28D5C2ADA219242D /* SDRAudioEngine.swift */; };
 		860793DBD71B82557405CA47 /* ble_manufacturers.json in Resources */ = {isa = PBXBuildFile; fileRef = BBFD44603BA56D0D47E12238 /* ble_manufacturers.json */; };
 		87F4D8D9DE4803CC2A691EA9 /* SettingsGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70AAE8A44C7B408776240C2A /* SettingsGuide.swift */; };
 		927C30CCBA21B25B8D26733D /* LocationTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47AC87700C79B984BF5CC20E /* LocationTracker.swift */; };
@@ -38,6 +42,7 @@
 		B35C801ECA7B966FC9F42571 /* SettingsGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8A5F883E9A2E9061B833C6F /* SettingsGuideView.swift */; };
 		BE4544B7E38FEFAA027A16FE /* LocationDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EE4D2A90D245CC750E8002 /* LocationDashboardView.swift */; };
 		C06A5267206E07FBE90ADEBC /* Data+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22666771C779CCFD5C0C0ED8 /* Data+Hex.swift */; };
+		C7CEAD3D8D98B52A2CAD2F66 /* SignalClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E689607DEA73A797636CAA1 /* SignalClassifier.swift */; };
 		C824B687F50E2D46F76A0874 /* OUIDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5C04902E9C93BCFA5B8DEC /* OUIDatabase.swift */; };
 		CA4FEDFAF57EDF71018639D2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5C9A702BFD0768D984EC18D5 /* Assets.xcassets */; };
 		CB90DFA1DD7D9BB741A612AD /* oui_database.json in Resources */ = {isa = PBXBuildFile; fileRef = D14BD1300B942D5FC19AC7BE /* oui_database.json */; };
@@ -53,8 +58,11 @@
 /* Begin PBXFileReference section */
 		0283C7FA9A687454071E7872 /* SignatureDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureDatabase.swift; sourceTree = "<group>"; };
 		081DD4AC629AB8C53C224B49 /* SurveyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurveyApp.swift; sourceTree = "<group>"; };
+		0AE136C21B8462DDA594FEC3 /* RTLSDRDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTLSDRDevice.swift; sourceTree = "<group>"; };
 		0BC3F306FF11FB0815A3DA35 /* TrackingScoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingScoreView.swift; sourceTree = "<group>"; };
 		22666771C779CCFD5C0C0ED8 /* Data+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Data+Hex.swift"; sourceTree = "<group>"; };
+		2477E1AEFE25D0FF6D02AABB /* SDRDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDRDashboardView.swift; sourceTree = "<group>"; };
+		2E689607DEA73A797636CAA1 /* SignalClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalClassifier.swift; sourceTree = "<group>"; };
 		31A998F7B40771082EAB6ABC /* BluetoothDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothDashboardView.swift; sourceTree = "<group>"; };
 		31D490287D68D620A09D8948 /* LocationHistoryMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationHistoryMapView.swift; sourceTree = "<group>"; };
 		369C8CD1E105E4320612F07B /* WiFiAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiAnalyzer.swift; sourceTree = "<group>"; };
@@ -65,6 +73,7 @@
 		562E5198D96C29A664F157EE /* ble_signatures.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ble_signatures.json; sourceTree = "<group>"; };
 		5C9A702BFD0768D984EC18D5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		62BF212DB2DCCCFDDE5FE5B6 /* LocationSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSnapshot.swift; sourceTree = "<group>"; };
+		6BBBAEDAE492361859A9FE19 /* SDRHelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDRHelpView.swift; sourceTree = "<group>"; };
 		70AAE8A44C7B408776240C2A /* SettingsGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsGuide.swift; sourceTree = "<group>"; };
 		759278342878A4EBCC8AA894 /* DeviceClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceClassifier.swift; sourceTree = "<group>"; };
 		7ADA4EDFB934D58D1173D7FB /* ap_fingerprint_patterns.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ap_fingerprint_patterns.json; sourceTree = "<group>"; };
@@ -85,6 +94,7 @@
 		D19161170930597F87378E80 /* NearbyNetworksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyNetworksView.swift; sourceTree = "<group>"; };
 		D436C2AA6C8CE6B5ADB66F54 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
 		D8DFA2EE4A70FC034CB46BA0 /* NetworkDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkDetailView.swift; sourceTree = "<group>"; };
+		D9D0F21D28D5C2ADA219242D /* SDRAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDRAudioEngine.swift; sourceTree = "<group>"; };
 		EE5C04902E9C93BCFA5B8DEC /* OUIDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OUIDatabase.swift; sourceTree = "<group>"; };
 		EEF5188BE3D6DC369CB426CF /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		F1EE4D2A90D245CC750E8002 /* LocationDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationDashboardView.swift; sourceTree = "<group>"; };
@@ -140,10 +150,30 @@
 				EEF5188BE3D6DC369CB426CF /* MainTabView.swift */,
 				3314E94BF84B81DC88957120 /* Bluetooth */,
 				7795BF6B05FE40D194189509 /* Location */,
+				3126B33B264F0580B6B7D834 /* SDR */,
 				4F29B14D7CFE6D1EB308F34F /* Shared */,
 				697A4081D3841824CB67E1A2 /* WiFi */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		2902B33684C2214196FCB7E1 /* SDR */ = {
+			isa = PBXGroup;
+			children = (
+				0AE136C21B8462DDA594FEC3 /* RTLSDRDevice.swift */,
+				D9D0F21D28D5C2ADA219242D /* SDRAudioEngine.swift */,
+				2E689607DEA73A797636CAA1 /* SignalClassifier.swift */,
+			);
+			path = SDR;
+			sourceTree = "<group>";
+		};
+		3126B33B264F0580B6B7D834 /* SDR */ = {
+			isa = PBXGroup;
+			children = (
+				2477E1AEFE25D0FF6D02AABB /* SDRDashboardView.swift */,
+				6BBBAEDAE492361859A9FE19 /* SDRHelpView.swift */,
+			);
+			path = SDR;
 			sourceTree = "<group>";
 		};
 		3314E94BF84B81DC88957120 /* Bluetooth */ = {
@@ -282,6 +312,7 @@
 			children = (
 				CB82FCB46D74688866FB21DE /* Bluetooth */,
 				05660C96EE4871264EC6B9B3 /* Location */,
+				2902B33684C2214196FCB7E1 /* SDR */,
 				6B3D77CD1FEA46EF8CFC776C /* WiFi */,
 			);
 			path = Services;
@@ -383,10 +414,15 @@
 				C824B687F50E2D46F76A0874 /* OUIDatabase.swift in Sources */,
 				71295BDDD46384CC83ECEEE6 /* PrivacyScorer.swift in Sources */,
 				278E790C741BD41750C08AD1 /* ProximityIndicator.swift in Sources */,
+				2C57788C038A46A858B00155 /* RTLSDRDevice.swift in Sources */,
 				EB7D85B1685C75E1D0A8CA50 /* RiskBadge.swift in Sources */,
+				76297AF4945AB171EAD20DD9 /* SDRAudioEngine.swift in Sources */,
+				129DDA87CE421B1353DA9053 /* SDRDashboardView.swift in Sources */,
+				6218DA66DB481D07EF3EFD16 /* SDRHelpView.swift in Sources */,
 				E74694F2D0CEC6BE1E333EC0 /* SavedNetworksView.swift in Sources */,
 				87F4D8D9DE4803CC2A691EA9 /* SettingsGuide.swift in Sources */,
 				B35C801ECA7B966FC9F42571 /* SettingsGuideView.swift in Sources */,
+				C7CEAD3D8D98B52A2CAD2F66 /* SignalClassifier.swift in Sources */,
 				E10A3B209A528DAD393A7C19 /* SignatureDatabase.swift in Sources */,
 				F42708590F7D16ECF6010A66 /* SurveyApp.swift in Sources */,
 				2C1C611397B61C56E541AD32 /* ThreatAssessor.swift in Sources */,
@@ -470,14 +506,18 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				HEADER_SEARCH_PATHS = /opt/homebrew/include;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = /opt/homebrew/lib;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				OTHER_LDFLAGS = "-lrtlsdr";
 				PRODUCT_BUNDLE_IDENTIFIER = com.subversivesoftware.SurveyApp;
 				SDKROOT = macosx;
+				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/CRtlSdr";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -490,14 +530,18 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				HEADER_SEARCH_PATHS = /opt/homebrew/include;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = /opt/homebrew/lib;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				OTHER_LDFLAGS = "-lrtlsdr";
 				PRODUCT_BUNDLE_IDENTIFIER = com.subversivesoftware.SurveyApp;
 				SDKROOT = macosx;
+				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/CRtlSdr";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;

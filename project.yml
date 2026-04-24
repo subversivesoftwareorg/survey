@@ -27,6 +27,10 @@ targets:
         INFOPLIST_FILE: Info.plist
         ENABLE_HARDENED_RUNTIME: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_INCLUDE_PATHS: $(SRCROOT)/CRtlSdr
+        HEADER_SEARCH_PATHS: /opt/homebrew/include
+        LIBRARY_SEARCH_PATHS: /opt/homebrew/lib
+        OTHER_LDFLAGS: -lrtlsdr
     dependencies:
       - sdk: CoreBluetooth.framework
       - sdk: CoreLocation.framework
