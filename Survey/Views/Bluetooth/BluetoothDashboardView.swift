@@ -3,6 +3,7 @@ import CoreBluetooth
 
 struct BluetoothDashboardView: View {
     @Environment(BLEScanner.self) private var scanner
+    @State private var showHelp = false
 
     var body: some View {
         NavigationStack {
@@ -16,6 +17,13 @@ struct BluetoothDashboardView: View {
             }
             .navigationTitle("Bluetooth")
             .toolbar {
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        showHelp = true
+                    } label: {
+                        Image(systemName: "questionmark.circle")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     if scanner.isScanning || !scanner.discoveredDevices.isEmpty {
                         Button {
@@ -30,6 +38,9 @@ struct BluetoothDashboardView: View {
                         }
                     }
                 }
+            }
+            .sheet(isPresented: $showHelp) {
+                BluetoothHelpView()
             }
         }
     }

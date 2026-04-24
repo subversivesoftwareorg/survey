@@ -94,6 +94,12 @@ struct SettingsTabView: View {
     @Environment(BLEScanner.self) private var scanner
     @Environment(LocationTracker.self) private var tracker
     @Environment(\.modelContext) private var modelContext
+    @State private var activeGuide: HelpGuide?
+
+    enum HelpGuide: Identifiable {
+        case bluetooth, wifi, location, sdr
+        var id: Self { self }
+    }
 
     var body: some View {
         NavigationStack {
@@ -133,6 +139,13 @@ struct SettingsTabView: View {
                     }
                 }
 
+                Section("Help & Guides") {
+                    helpButton("Bluetooth Guide", icon: "antenna.radiowaves.left.and.right", color: .blue, guide: .bluetooth)
+                    helpButton("WiFi Guide", icon: "wifi", color: .green, guide: .wifi)
+                    helpButton("Location Guide", icon: "location.fill", color: .red, guide: .location)
+                    helpButton("SDR Guide", icon: "waveform", color: .cyan, guide: .sdr)
+                }
+
                 Section("About") {
                     LabeledContent("App", value: "Survey")
                     LabeledContent("Version", value: "1.0.0")
@@ -150,6 +163,28 @@ struct SettingsTabView: View {
                 }
             }
             .navigationTitle("Settings")
+            .sheet(item: $activeGuide) { guide in
+                switch guide {
+                case .bluetooth: BluetoothHelpView()
+                case .wifi: WiFiHelpView()
+                case .location: LocationHelpView()
+                case .sdr: SDRHelpView()
+                }
+            }
+        }
+    }
+
+    private func helpButton(_ title: String, icon: String, color: Color, guide: HelpGuide) -> some View {
+        Button {
+            activeGuide = guide
+        } label: {
+            Label {
+                Text(title)
+                    .foregroundStyle(.primary)
+            } icon: {
+                Image(systemName: icon)
+                    .foregroundStyle(color)
+            }
         }
     }
 

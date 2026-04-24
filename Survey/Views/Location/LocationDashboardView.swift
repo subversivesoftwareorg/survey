@@ -6,6 +6,7 @@ struct LocationDashboardView: View {
     @Environment(PrivacyScorer.self) private var scorer
     @Environment(BLEScanner.self) private var bleScanner
     @Environment(WiFiAnalyzer.self) private var wifiAnalyzer
+    @State private var showHelp = false
 
     var body: some View {
         NavigationStack {
@@ -17,6 +18,13 @@ struct LocationDashboardView: View {
             }
             .navigationTitle("Location")
             .toolbar {
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        showHelp = true
+                    } label: {
+                        Image(systemName: "questionmark.circle")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         if tracker.isTracking {
@@ -29,6 +37,9 @@ struct LocationDashboardView: View {
                             .font(.title2)
                     }
                 }
+            }
+            .sheet(isPresented: $showHelp) {
+                LocationHelpView()
             }
             .onAppear {
                 updateScore()

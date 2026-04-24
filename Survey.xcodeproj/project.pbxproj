@@ -17,6 +17,7 @@
 		278E790C741BD41750C08AD1 /* ProximityIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB2AA68C89F6CBFB37BDD85 /* ProximityIndicator.swift */; };
 		2C1C611397B61C56E541AD32 /* ThreatAssessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A165BD51AEE54C5C4ED526B9 /* ThreatAssessor.swift */; };
 		2C57788C038A46A858B00155 /* RTLSDRDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE136C21B8462DDA594FEC3 /* RTLSDRDevice.swift */; };
+		301D272845C9AD4BDBCF4046 /* BluetoothHelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 386BEA6CC5A79735163313FD /* BluetoothHelpView.swift */; };
 		306082DF8F858E686A650C09 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F87C2D2064043CFEBE0DA257 /* UserNotifications.framework */; };
 		3DC8E40503DA1A2F68FCB02C /* DeviceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEE70DD3599F028EC9E12272 /* DeviceDetailView.swift */; };
 		42B40A1DE391093E2B5CF47C /* NetworkRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCFEA6A56D4F582A582768ED /* NetworkRecord.swift */; };
@@ -36,6 +37,7 @@
 		927C30CCBA21B25B8D26733D /* LocationTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47AC87700C79B984BF5CC20E /* LocationTracker.swift */; };
 		96E21083EB37A840F56CA61A /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D436C2AA6C8CE6B5ADB66F54 /* CoreLocation.framework */; };
 		96E61C720AD1F9CD1A935396 /* LocationSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62BF212DB2DCCCFDDE5FE5B6 /* LocationSnapshot.swift */; };
+		9F0EB44955185F318EB6788D /* WiFiHelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F79C5437D012898A9B936D62 /* WiFiHelpView.swift */; };
 		A7AC6B6B3A05EA06488C4B62 /* DeviceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0935955CEE0B2DFFBE9B /* DeviceListView.swift */; };
 		A8BDFF20F50F39D4CEBFAE2F /* CoreWLAN.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4031C8E049BA97DE70C23F34 /* CoreWLAN.framework */; };
 		ABEDD765060286112125E3D4 /* CoreBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F24A4B9CF4F980ACAF71CD45 /* CoreBluetooth.framework */; };
@@ -52,6 +54,7 @@
 		E74694F2D0CEC6BE1E333EC0 /* SavedNetworksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD5E3E45D4FF8A1635CB7E52 /* SavedNetworksView.swift */; };
 		EB14BB1D1E231DE41EFDB4FC /* APFingerprinter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C1746438CEC652FBB84270 /* APFingerprinter.swift */; };
 		EB7D85B1685C75E1D0A8CA50 /* RiskBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5D49A3FB399B1AEB19E4057 /* RiskBadge.swift */; };
+		F0DF237D380B230D2A10ABEF /* LocationHelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCAE08142FF109AB466DED0A /* LocationHelpView.swift */; };
 		F42708590F7D16ECF6010A66 /* SurveyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081DD4AC629AB8C53C224B49 /* SurveyApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -66,6 +69,7 @@
 		31A998F7B40771082EAB6ABC /* BluetoothDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothDashboardView.swift; sourceTree = "<group>"; };
 		31D490287D68D620A09D8948 /* LocationHistoryMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationHistoryMapView.swift; sourceTree = "<group>"; };
 		369C8CD1E105E4320612F07B /* WiFiAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiAnalyzer.swift; sourceTree = "<group>"; };
+		386BEA6CC5A79735163313FD /* BluetoothHelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothHelpView.swift; sourceTree = "<group>"; };
 		4031C8E049BA97DE70C23F34 /* CoreWLAN.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreWLAN.framework; path = System/Library/Frameworks/CoreWLAN.framework; sourceTree = SDKROOT; };
 		472725634C91D9B079164AB9 /* BLEScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEScanner.swift; sourceTree = "<group>"; };
 		47AC87700C79B984BF5CC20E /* LocationTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationTracker.swift; sourceTree = "<group>"; };
@@ -95,10 +99,12 @@
 		D436C2AA6C8CE6B5ADB66F54 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
 		D8DFA2EE4A70FC034CB46BA0 /* NetworkDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkDetailView.swift; sourceTree = "<group>"; };
 		D9D0F21D28D5C2ADA219242D /* SDRAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDRAudioEngine.swift; sourceTree = "<group>"; };
+		DCAE08142FF109AB466DED0A /* LocationHelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationHelpView.swift; sourceTree = "<group>"; };
 		EE5C04902E9C93BCFA5B8DEC /* OUIDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OUIDatabase.swift; sourceTree = "<group>"; };
 		EEF5188BE3D6DC369CB426CF /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		F1EE4D2A90D245CC750E8002 /* LocationDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationDashboardView.swift; sourceTree = "<group>"; };
 		F24A4B9CF4F980ACAF71CD45 /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
+		F79C5437D012898A9B936D62 /* WiFiHelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiHelpView.swift; sourceTree = "<group>"; };
 		F7C1746438CEC652FBB84270 /* APFingerprinter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APFingerprinter.swift; sourceTree = "<group>"; };
 		F87C2D2064043CFEBE0DA257 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
 		F8A5F883E9A2E9061B833C6F /* SettingsGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsGuideView.swift; sourceTree = "<group>"; };
@@ -180,6 +186,7 @@
 			isa = PBXGroup;
 			children = (
 				31A998F7B40771082EAB6ABC /* BluetoothDashboardView.swift */,
+				386BEA6CC5A79735163313FD /* BluetoothHelpView.swift */,
 				BEE70DD3599F028EC9E12272 /* DeviceDetailView.swift */,
 				BC5B0935955CEE0B2DFFBE9B /* DeviceListView.swift */,
 			);
@@ -219,6 +226,7 @@
 				CCB28CDBF8AF1891E36DFA75 /* NetworkHistoryView.swift */,
 				CD5E3E45D4FF8A1635CB7E52 /* SavedNetworksView.swift */,
 				B52E3F337FB1DC02C2B3E08C /* WiFiDashboardView.swift */,
+				F79C5437D012898A9B936D62 /* WiFiHelpView.swift */,
 			);
 			path = WiFi;
 			sourceTree = "<group>";
@@ -246,6 +254,7 @@
 			isa = PBXGroup;
 			children = (
 				F1EE4D2A90D245CC750E8002 /* LocationDashboardView.swift */,
+				DCAE08142FF109AB466DED0A /* LocationHelpView.swift */,
 				31D490287D68D620A09D8948 /* LocationHistoryMapView.swift */,
 				F8A5F883E9A2E9061B833C6F /* SettingsGuideView.swift */,
 				0BC3F306FF11FB0815A3DA35 /* TrackingScoreView.swift */,
@@ -397,12 +406,14 @@
 				EB14BB1D1E231DE41EFDB4FC /* APFingerprinter.swift in Sources */,
 				5FA8304A6BBAB0D0A2180744 /* BLEScanner.swift in Sources */,
 				53C390F8D4F8832F501DB166 /* BluetoothDashboardView.swift in Sources */,
+				301D272845C9AD4BDBCF4046 /* BluetoothHelpView.swift in Sources */,
 				C06A5267206E07FBE90ADEBC /* Data+Hex.swift in Sources */,
 				451EA3D848AE812F5BD7076D /* DetectedDevice.swift in Sources */,
 				65B36AAAF440213B5B6C1ACE /* DeviceClassifier.swift in Sources */,
 				3DC8E40503DA1A2F68FCB02C /* DeviceDetailView.swift in Sources */,
 				A7AC6B6B3A05EA06488C4B62 /* DeviceListView.swift in Sources */,
 				BE4544B7E38FEFAA027A16FE /* LocationDashboardView.swift in Sources */,
+				F0DF237D380B230D2A10ABEF /* LocationHelpView.swift in Sources */,
 				64FD4E2A0B1472D0EB8AD5A5 /* LocationHistoryMapView.swift in Sources */,
 				96E61C720AD1F9CD1A935396 /* LocationSnapshot.swift in Sources */,
 				927C30CCBA21B25B8D26733D /* LocationTracker.swift in Sources */,
@@ -429,6 +440,7 @@
 				0D4B327F45881979F1D74218 /* TrackingScoreView.swift in Sources */,
 				DF9659267F59CB23A8E3AA87 /* WiFiAnalyzer.swift in Sources */,
 				12A4CE160D2D3910780B5CE8 /* WiFiDashboardView.swift in Sources */,
+				9F0EB44955185F318EB6788D /* WiFiHelpView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -9,6 +9,7 @@ struct WiFiDashboardView: View {
     @State private var currentAssessment: ThreatAssessment?
     @State private var currentFingerprint: APFingerprint?
     @State private var isScanning = false
+    @State private var showHelp = false
 
     var body: some View {
         NavigationStack {
@@ -24,6 +25,13 @@ struct WiFiDashboardView: View {
             }
             .navigationTitle("WiFi")
             .toolbar {
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        showHelp = true
+                    } label: {
+                        Image(systemName: "questionmark.circle")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         Task { await refreshNetwork() }
@@ -32,6 +40,9 @@ struct WiFiDashboardView: View {
                             .font(.title2)
                     }
                 }
+            }
+            .sheet(isPresented: $showHelp) {
+                WiFiHelpView()
             }
             .task {
                 await refreshNetwork()
