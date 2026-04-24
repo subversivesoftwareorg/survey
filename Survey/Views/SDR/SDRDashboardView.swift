@@ -35,6 +35,8 @@ struct SDRDashboardView: View {
 
     // MARK: - Disconnected
 
+    @State private var showGetSDR = false
+
     private var disconnectedView: some View {
         VStack(spacing: 16) {
             Image(systemName: "antenna.radiowaves.left.and.right.slash")
@@ -63,12 +65,24 @@ struct SDRDashboardView: View {
             }
             .font(.callout)
 
+            Button {
+                showGetSDR = true
+            } label: {
+                Label("How to Get an SDR", systemImage: "cart")
+                    .font(.callout.weight(.medium))
+            }
+            .buttonStyle(.borderedProminent)
+            .padding(.top, 8)
+
             Text("Requires librtlsdr: `brew install librtlsdr`")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
-                .padding(.top, 8)
+                .padding(.top, 4)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .sheet(isPresented: $showGetSDR) {
+            GetSDRView()
+        }
     }
 
     // MARK: - Connected Content

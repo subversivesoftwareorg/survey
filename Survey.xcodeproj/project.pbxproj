@@ -32,6 +32,7 @@
 		71295BDDD46384CC83ECEEE6 /* PrivacyScorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC9E8C45639F80A89DBC3FB /* PrivacyScorer.swift */; };
 		72E1AFF7439730CCA4BEFEFF /* ble_signatures.json in Resources */ = {isa = PBXBuildFile; fileRef = 562E5198D96C29A664F157EE /* ble_signatures.json */; };
 		76297AF4945AB171EAD20DD9 /* SDRAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9D0F21D28D5C2ADA219242D /* SDRAudioEngine.swift */; };
+		79FE59E441A74F816767F31D /* GetSDRView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000EAEB43CA38607FF319F74 /* GetSDRView.swift */; };
 		860793DBD71B82557405CA47 /* ble_manufacturers.json in Resources */ = {isa = PBXBuildFile; fileRef = BBFD44603BA56D0D47E12238 /* ble_manufacturers.json */; };
 		87F4D8D9DE4803CC2A691EA9 /* SettingsGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70AAE8A44C7B408776240C2A /* SettingsGuide.swift */; };
 		927C30CCBA21B25B8D26733D /* LocationTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47AC87700C79B984BF5CC20E /* LocationTracker.swift */; };
@@ -59,6 +60,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		000EAEB43CA38607FF319F74 /* GetSDRView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetSDRView.swift; sourceTree = "<group>"; };
 		0283C7FA9A687454071E7872 /* SignatureDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureDatabase.swift; sourceTree = "<group>"; };
 		081DD4AC629AB8C53C224B49 /* SurveyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurveyApp.swift; sourceTree = "<group>"; };
 		0AE136C21B8462DDA594FEC3 /* RTLSDRDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTLSDRDevice.swift; sourceTree = "<group>"; };
@@ -176,6 +178,7 @@
 		3126B33B264F0580B6B7D834 /* SDR */ = {
 			isa = PBXGroup;
 			children = (
+				000EAEB43CA38607FF319F74 /* GetSDRView.swift */,
 				2477E1AEFE25D0FF6D02AABB /* SDRDashboardView.swift */,
 				6BBBAEDAE492361859A9FE19 /* SDRHelpView.swift */,
 			);
@@ -412,6 +415,7 @@
 				65B36AAAF440213B5B6C1ACE /* DeviceClassifier.swift in Sources */,
 				3DC8E40503DA1A2F68FCB02C /* DeviceDetailView.swift in Sources */,
 				A7AC6B6B3A05EA06488C4B62 /* DeviceListView.swift in Sources */,
+				79FE59E441A74F816767F31D /* GetSDRView.swift in Sources */,
 				BE4544B7E38FEFAA027A16FE /* LocationDashboardView.swift in Sources */,
 				F0DF237D380B230D2A10ABEF /* LocationHelpView.swift in Sources */,
 				64FD4E2A0B1472D0EB8AD5A5 /* LocationHistoryMapView.swift in Sources */,

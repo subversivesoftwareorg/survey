@@ -19,44 +19,56 @@ struct MainTabView: View {
     @Environment(\.modelContext) private var modelContext
 
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    @AppStorage("showBluetoothTab") private var showBluetoothTab = true
+    @AppStorage("showLocationTab") private var showLocationTab = true
+    @AppStorage("showWiFiTab") private var showWiFiTab = true
+    @AppStorage("showSDRTab") private var showSDRTab = true
 
     var body: some View {
         Group {
             if let scanner = bleScanner {
                 TabView(selection: $selectedTab) {
-                    BluetoothDashboardView()
-                        .tabItem {
-                            Label("Bluetooth", systemImage: "antenna.radiowaves.left.and.right")
-                        }
-                        .tag(0)
-                        .environment(scanner)
+                    if showBluetoothTab {
+                        BluetoothDashboardView()
+                            .tabItem {
+                                Label("Bluetooth", systemImage: "antenna.radiowaves.left.and.right")
+                            }
+                            .tag(0)
+                            .environment(scanner)
+                    }
 
-                    LocationDashboardView()
-                        .tabItem {
-                            Label("Location", systemImage: "location.fill")
-                        }
-                        .tag(1)
-                        .environment(scanner)
-                        .environment(locationTracker)
-                        .environment(privacyScorer)
-                        .environment(wifiAnalyzer)
+                    if showLocationTab {
+                        LocationDashboardView()
+                            .tabItem {
+                                Label("Location", systemImage: "location.fill")
+                            }
+                            .tag(1)
+                            .environment(scanner)
+                            .environment(locationTracker)
+                            .environment(privacyScorer)
+                            .environment(wifiAnalyzer)
+                    }
 
-                    WiFiDashboardView()
-                        .tabItem {
-                            Label("WiFi", systemImage: "wifi")
-                        }
-                        .tag(2)
-                        .environment(wifiAnalyzer)
-                        .environment(ouiDatabase)
-                        .environment(threatAssessor)
-                        .environment(apFingerprinter)
+                    if showWiFiTab {
+                        WiFiDashboardView()
+                            .tabItem {
+                                Label("WiFi", systemImage: "wifi")
+                            }
+                            .tag(2)
+                            .environment(wifiAnalyzer)
+                            .environment(ouiDatabase)
+                            .environment(threatAssessor)
+                            .environment(apFingerprinter)
+                    }
 
-                    SDRDashboardView()
-                        .tabItem {
-                            Label("SDR", systemImage: "waveform")
-                        }
-                        .tag(3)
-                        .environment(sdrDevice)
+                    if showSDRTab {
+                        SDRDashboardView()
+                            .tabItem {
+                                Label("SDR", systemImage: "waveform")
+                            }
+                            .tag(3)
+                            .environment(sdrDevice)
+                    }
 
                     SettingsTabView()
                         .tabItem {
@@ -96,6 +108,11 @@ struct SettingsTabView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var activeGuide: HelpGuide?
 
+    @AppStorage("showBluetoothTab") private var showBluetoothTab = true
+    @AppStorage("showLocationTab") private var showLocationTab = true
+    @AppStorage("showWiFiTab") private var showWiFiTab = true
+    @AppStorage("showSDRTab") private var showSDRTab = true
+
     enum HelpGuide: Identifiable {
         case bluetooth, wifi, location, sdr
         var id: Self { self }
@@ -117,6 +134,26 @@ struct SettingsTabView: View {
                         Text(tracker.isTracking ? "Active" : "Stopped")
                             .foregroundStyle(.secondary)
                     }
+                }
+
+                Section {
+                    Toggle(isOn: $showBluetoothTab) {
+                        Label("Bluetooth", systemImage: "antenna.radiowaves.left.and.right")
+                    }
+                    Toggle(isOn: $showLocationTab) {
+                        Label("Location", systemImage: "location.fill")
+                    }
+                    Toggle(isOn: $showWiFiTab) {
+                        Label("WiFi", systemImage: "wifi")
+                    }
+                    Toggle(isOn: $showSDRTab) {
+                        Label("SDR", systemImage: "waveform")
+                    }
+                } header: {
+                    Text("Visible Tabs")
+                } footer: {
+                    Text("Choose which areas to show. Settings is always visible.")
+                        .font(.caption)
                 }
 
                 Section("Data") {
@@ -147,19 +184,34 @@ struct SettingsTabView: View {
                 }
 
                 Section("About") {
-                    LabeledContent("App", value: "Survey")
-                    LabeledContent("Version", value: "1.0.0")
-                    LabeledContent("Purpose", value: "Privacy Awareness")
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(spacing: 12) {
+                            Image(systemName: "shield.checkered")
+                                .font(.system(size: 32))
+                                .foregroundStyle(.blue)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Survey")
+                                    .font(.title3.weight(.bold))
+                                Text("by Subversive Software")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
 
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Limitations")
-                            .font(.subheadline)
-                            .fontWeight(.medium)
-                        Text("This app can analyze the currently connected WiFi network and scan for nearby Bluetooth devices. It shows what information is visible to apps and network observers.")
-                            .font(.caption)
+                        Text("Technology is invisible by design. Your devices constantly broadcast signals, leak metadata, and expose information about you to anyone who knows how to look. Most people have no idea this is happening.")
+                            .font(.callout)
                             .foregroundStyle(.secondary)
+
+                        Text("Survey exists to change that. We believe people deserve to see what their technology is doing — not to create fear, but to create understanding. When you can see the Bluetooth devices tracking nearby, the WiFi vulnerabilities around you, and the radio signals filling your environment, you can make informed choices about your privacy.")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+
+                        Text("Subversive Software builds tools that put power back in people's hands by making the invisible visible.")
+                            .font(.callout.weight(.medium))
                     }
                     .padding(.vertical, 4)
+
+                    LabeledContent("Version", value: "1.0.0")
                 }
             }
             .navigationTitle("Settings")
