@@ -158,7 +158,11 @@ final class RTLSDRDevice: NSObject {
         stopPolling()
         stopStreaming()
         audioEngine.stop()
-        disconnect()
+        // Close the device directly — don't call disconnect() which tries
+        // to form [weak self] for a UI update, crashing during dealloc.
+        if let dev = device {
+            rtlsdr_close(dev)
+        }
         if let setup = fftSetup {
             vDSP_destroy_fftsetup(setup)
         }
