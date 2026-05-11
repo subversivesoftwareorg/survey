@@ -38,9 +38,7 @@ NEW_BUILD=$((CURRENT_BUILD + 1))
 echo "==> Incrementing build number: $CURRENT_BUILD → $NEW_BUILD"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $NEW_BUILD" "$PLIST"
 
-# Also update the About panel in MainTabView
-sed -i '' "s/LabeledContent(\"Version\", value: \".*\")/LabeledContent(\"Version\", value: \"$VERSION (build $NEW_BUILD)\")/" \
-    "$PROJECT_DIR/Survey/Views/MainTabView.swift"
+# About panel reads version from Info.plist at runtime — no source patching needed.
 
 DMG_NAME="Survey-${VERSION}-b${NEW_BUILD}.dmg"
 DMG_PATH="$BUILD_DIR/$DMG_NAME"
@@ -255,5 +253,5 @@ if [ -n "$IDENTITY" ]; then
 fi
 
 echo ""
-echo "Build number $NEW_BUILD has been written to Info.plist and MainTabView.swift."
+echo "Build number $NEW_BUILD has been written to Info.plist."
 echo "Remember to commit this change if you want to keep it."
