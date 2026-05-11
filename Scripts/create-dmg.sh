@@ -1,5 +1,5 @@
-#!/bin/bash
-set -euo pipefail
+#!/bin/sh
+set -e
 
 # Build and package Survey as a signed, notarized DMG for distribution.
 #
@@ -75,11 +75,11 @@ fi
 if [ "$SKIP_NOTARIZE" = false ] && [ -n "$IDENTITY" ]; then
     TEAM_ID="${TEAM_ID:-84CC987JU3}"
 
-    if [ -z "${APPLE_ID:-}" ]; then
+    if [ -z "$APPLE_ID" ]; then
         printf "Apple ID (email) for notarization: "
         read -r APPLE_ID
     fi
-    if [ -z "${APP_PASSWORD:-}" ]; then
+    if [ -z "$APP_PASSWORD" ]; then
         printf "App-specific password: "
         stty -echo
         read -r APP_PASSWORD
@@ -189,6 +189,9 @@ if command -v create-dmg >/dev/null 2>&1; then
         VOL_ICON_FLAG="--volicon $ICON_PATH"
     fi
 
+    # create-dmg often exits non-zero even on success (e.g., exit 2
+    # when background image positioning fails). Tolerate that as long
+    # as the DMG file is actually produced.
     create-dmg \
         --volname "$APP_NAME" \
         $VOL_ICON_FLAG \
@@ -199,7 +202,12 @@ if command -v create-dmg >/dev/null 2>&1; then
         --app-drop-link 425 190 \
         --hide-extension "$APP_NAME.app" \
         "$DMG_PATH" \
-        "$STAGING_DIR"
+        "$STAGING_DIR" \
+        || true
+    if [ ! -f "$DMG_PATH" ]; then
+        echo "Error: create-dmg failed to produce $DMG_NAME"
+        exit 1
+    fi
 else
     ln -sf /Applications "$STAGING_DIR/Applications"
     hdiutil create -volname "$APP_NAME" \
