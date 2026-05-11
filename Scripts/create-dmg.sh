@@ -3,11 +3,8 @@ set -e
 
 # Build and package Survey as a signed, notarized DMG for distribution.
 #
-# Survey uses XcodeGen to generate its .xcodeproj from project.yml,
-# then builds with xcodebuild.
-#
 # Prerequisites:
-#   brew install xcodegen create-dmg
+#   brew install create-dmg
 #   brew install librtlsdr   (for SDR support)
 #
 # Environment variables (optional — prompted if missing):
@@ -50,13 +47,6 @@ if [ "${1:-}" = "--skip-notarize" ]; then
     SKIP_NOTARIZE=true
 fi
 
-# ── Prerequisites ─────────────────────────────────────────────────
-if ! command -v xcodegen >/dev/null 2>&1; then
-    echo "Error: xcodegen is not installed."
-    echo "Install it with: brew install xcodegen"
-    exit 1
-fi
-
 # ── Find Developer ID certificate ────────────────────────────────
 IDENTITY=$(security find-identity -v -p codesigning | grep "Developer ID Application" | head -1 | sed 's/.*"\(.*\)".*/\1/')
 if [ -z "$IDENTITY" ]; then
@@ -86,10 +76,7 @@ if [ "$SKIP_NOTARIZE" = false ] && [ -n "$IDENTITY" ]; then
     fi
 fi
 
-# ── Generate Xcode project ───────────────────────────────────────
-echo "==> Generating Xcode project from project.yml..."
 cd "$PROJECT_DIR"
-xcodegen generate
 
 # ── Build (arm64) ────────────────────────────────────────────────
 # arm64-only: librtlsdr from Homebrew is arm64-only, so universal

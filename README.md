@@ -16,7 +16,6 @@ Most computers continuously broadcast information that nearby devices, networks,
 
 - macOS 14.0 (Sonoma) or later
 - Xcode 15+
-- [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 
 ---
 
@@ -25,7 +24,6 @@ Most computers continuously broadcast information that nearby devices, networks,
 ```bash
 git clone <repo>
 cd elucidate.app
-xcodegen generate
 open Survey.xcodeproj
 ```
 
@@ -42,7 +40,8 @@ The project follows a straightforward service/view split using SwiftUI + `@Obser
 ```
 Survey/
 ├── App/
-│   └── SurveyApp.swift          # App entry point, SwiftData container
+│   ├── SurveyApp.swift          # App entry point, SwiftData container, menus
+│   └── AppDelegate.swift        # Standard macOS About panel
 ├── Models/                         # SwiftData persistent models
 │   ├── DetectedDevice.swift        # BLE device record
 │   ├── NetworkRecord.swift         # WiFi connection record
@@ -63,6 +62,7 @@ Survey/
 │       └── SettingsGuide.swift     # Educational step definitions
 ├── Views/
 │   ├── MainTabView.swift           # Service setup + 4-tab shell + onboarding
+│   ├── SettingsView.swift          # Settings window (Cmd+,)
 │   ├── Bluetooth/
 │   │   ├── BluetoothDashboardView.swift
 │   │   ├── DeviceDetailView.swift
@@ -186,12 +186,6 @@ Four categories with distinct threat levels and recommendations:
 
 ## Project configuration
 
-The project is defined in `project.yml` and managed by xcodegen. Regenerate the `.xcodeproj` any time after editing `project.yml` or adding/removing source files:
-
-```bash
-xcodegen generate
-```
-
 Frameworks: CoreBluetooth, CoreLocation, CoreWLAN, MapKit, UserNotifications.
 
 The app uses SwiftData and requires macOS 14+ for the `@Observable` macro and `@Model` persistence layer.
@@ -200,6 +194,6 @@ The app uses SwiftData and requires macOS 14+ for the `@Observable` macro and `@
 
 ## Data and privacy
 
-All data (detected devices, location snapshots, network records) stays on-device in the local SwiftData store. Nothing is transmitted externally. The Settings tab provides a full JSON export and a one-tap "Clear All Data" option.
+All data (detected devices, location snapshots, network records) stays on-device in the local SwiftData store. Nothing is transmitted externally. The Settings window (Cmd+,) provides a full JSON export and a one-tap "Clear All Data" option.
 
 The app itself has no network requests, no analytics, and no telemetry.
