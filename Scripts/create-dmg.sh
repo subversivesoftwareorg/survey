@@ -93,13 +93,15 @@ echo "==> Generating Xcode project from project.yml..."
 cd "$PROJECT_DIR"
 xcodegen generate
 
-# ── Build (Universal) ────────────────────────────────────────────
-echo "==> Building $APP_NAME v$VERSION build $NEW_BUILD (Release, Universal: arm64 + x86_64)..."
+# ── Build (arm64) ────────────────────────────────────────────────
+# arm64-only: librtlsdr from Homebrew is arm64-only, so universal
+# builds fail at link time. All current Macs are Apple Silicon.
+echo "==> Building $APP_NAME v$VERSION build $NEW_BUILD (Release, arm64)..."
 xcodebuild -project "$PROJECT_DIR/$APP_NAME.xcodeproj" \
     -scheme "$APP_NAME" \
     -configuration Release \
     -derivedDataPath "$DERIVED_DATA" \
-    ARCHS="arm64 x86_64" \
+    ARCHS="arm64" \
     ONLY_ACTIVE_ARCH=NO \
     DEVELOPMENT_TEAM="${TEAM_ID:-84CC987JU3}" \
     clean build \
@@ -169,9 +171,9 @@ if [ -n "$IDENTITY" ]; then
     echo "    Signature OK"
 fi
 
-# ── Verify universal binary ──────────────────────────────────────
+# ── Verify binary architecture ────────────────────────────────────
 ARCHS=$(lipo -archs "$APP_PATH/Contents/MacOS/$APP_NAME" 2>/dev/null || echo "unknown")
-echo "    Architectures: $ARCHS"
+echo "    Architecture: $ARCHS"
 
 # ── Create DMG ───────────────────────────────────────────────────
 echo "==> Creating DMG..."
