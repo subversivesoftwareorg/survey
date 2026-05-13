@@ -13,8 +13,9 @@ final class BackgroundMonitor {
 
     private(set) var isMonitoring = false
     private(set) var alerts: [ThreatAlert] = []
-    private(set) var bleDevicesSeen = 0
-    private(set) var wifiCheckCount = 0
+    private(set) var wifiNetworksSeen: Set<String> = []
+    private(set) var currentWiFiSSID: String?
+    private(set) var currentWiFiIsSecure: Bool = false
 
     private var wifiTimer: Timer?
     private var notifiedAlertIDs: Set<String> = []
@@ -108,9 +109,12 @@ final class BackgroundMonitor {
 
     private func checkWiFiThreats() async {
         await wifiAnalyzer.fetchCurrentNetwork()
-        wifiCheckCount += 1
+
+        currentWiFiSSID = wifiAnalyzer.currentSSID
+        currentWiFiIsSecure = wifiAnalyzer.isSecure
 
         guard let ssid = wifiAnalyzer.currentSSID else { return }
+        wifiNetworksSeen.insert(ssid)
 
         let manufacturer = wifiAnalyzer.currentBSSID.flatMap { ouiDatabase.lookupManufacturer(bssid: $0) }
         let assessment = threatAssessor.assess(
@@ -144,7 +148,6 @@ final class BackgroundMonitor {
         guard let classification = device.classification else { return }
         guard classification.threatLevel == .high || classification.threatLevel == .medium else { return }
 
-        bleDevicesSeen = scanner.discoveredDevices.count
         let alertID = "ble-\(device.id)"
         let level: ThreatAlert.ThreatLevel = classification.threatLevel == .high ? .high : .medium
 

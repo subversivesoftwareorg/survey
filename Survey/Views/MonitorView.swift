@@ -8,8 +8,10 @@ struct MonitorView: View {
         NavigationStack {
             List {
                 statusSection
-                statsSection
-                if !monitor.alerts.isEmpty {
+                scanSummarySection
+                if monitor.alerts.isEmpty {
+                    allClearSection
+                } else {
                     alertsSection
                 }
             }
@@ -59,30 +61,106 @@ struct MonitorView: View {
         }
     }
 
-    // MARK: - Stats
+    // MARK: - Scan Summary
 
     @ViewBuilder
-    private var statsSection: some View {
-        Section("Live Stats") {
+    private var scanSummarySection: some View {
+        Section("Scanning") {
+            // Bluetooth
+            HStack(spacing: 12) {
+                Image(systemName: "antenna.radiowaves.left.and.right")
+                    .font(.title3)
+                    .foregroundStyle(.blue)
+                    .frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Bluetooth")
+                        .font(.headline)
+                    let count = scanner.discoveredDevices.count
+                    if count > 0 {
+                        let highCount = scanner.highThreatCount
+                        if highCount > 0 {
+                            Text("\(count) devices found — \(highCount) threat\(highCount == 1 ? "" : "s")")
+                                .font(.subheadline)
+                                .foregroundStyle(.red)
+                        } else {
+                            Text("\(count) devices found — no threats")
+                                .font(.subheadline)
+                                .foregroundStyle(.green)
+                        }
+                    } else if scanner.isScanning {
+                        Text("Scanning...")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("Not scanning")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                Text("\(scanner.discoveredDevices.count)")
+                    .font(.title2.weight(.bold).monospacedDigit())
+                    .foregroundStyle(.blue)
+            }
+            .padding(.vertical, 4)
+
+            // WiFi
+            HStack(spacing: 12) {
+                Image(systemName: "wifi")
+                    .font(.title3)
+                    .foregroundStyle(.green)
+                    .frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("WiFi")
+                        .font(.headline)
+                    if let ssid = monitor.currentWiFiSSID {
+                        HStack(spacing: 4) {
+                            Text(ssid)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            Image(systemName: monitor.currentWiFiIsSecure ? "lock.fill" : "lock.open.fill")
+                                .font(.caption2)
+                                .foregroundStyle(monitor.currentWiFiIsSecure ? .green : .red)
+                        }
+                    } else if monitor.isMonitoring {
+                        Text("Not connected")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("Not monitoring")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                Text("\(monitor.wifiNetworksSeen.count)")
+                    .font(.title2.weight(.bold).monospacedDigit())
+                    .foregroundStyle(.green)
+            }
+            .padding(.vertical, 4)
+        }
+    }
+
+    // MARK: - All Clear
+
+    @ViewBuilder
+    private var allClearSection: some View {
+        Section {
             HStack {
-                StatCard(
-                    icon: "antenna.radiowaves.left.and.right",
-                    label: "BLE Devices",
-                    value: "\(scanner.discoveredDevices.count)",
-                    color: .blue
-                )
-                StatCard(
-                    icon: "wifi",
-                    label: "WiFi Checks",
-                    value: "\(monitor.wifiCheckCount)",
-                    color: .green
-                )
-                StatCard(
-                    icon: "exclamationmark.triangle.fill",
-                    label: "Alerts",
-                    value: "\(monitor.alerts.count)",
-                    color: monitor.alerts.isEmpty ? .secondary : .red
-                )
+                Spacer()
+                VStack(spacing: 10) {
+                    Image(systemName: "checkmark.shield.fill")
+                        .font(.system(size: 40))
+                        .foregroundStyle(.green)
+                    Text("No Threats Detected")
+                        .font(.headline)
+                    Text("Survey is watching for smart glasses, trackers, WiFi attack tools, and suspicious networks. You'll be notified if anything is found.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .padding(.vertical, 12)
+                Spacer()
             }
         }
     }
@@ -130,29 +208,5 @@ struct MonitorView: View {
                 .font(.caption)
             }
         }
-    }
-}
-
-// MARK: - Stat Card
-
-private struct StatCard: View {
-    let icon: String
-    let label: String
-    let value: String
-    let color: Color
-
-    var body: some View {
-        VStack(spacing: 6) {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundStyle(color)
-            Text(value)
-                .font(.title2.weight(.bold).monospacedDigit())
-            Text(label)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
     }
 }
