@@ -69,6 +69,16 @@ struct WiFiDashboardView: View {
                 await refreshNetwork()
                 startAutoRefresh()
             }
+            .onAppear {
+                // Re-fetch on tab switch — handles the case where location auth
+                // was granted after the initial fetch returned nil.
+                if !analyzer.isConnected {
+                    Task { await refreshNetwork() }
+                }
+                if refreshTimer == nil {
+                    startAutoRefresh()
+                }
+            }
             .onDisappear {
                 refreshTimer?.invalidate()
                 refreshTimer = nil

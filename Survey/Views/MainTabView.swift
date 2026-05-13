@@ -108,6 +108,7 @@ struct MainTabView: View {
         let scanner = BLEScanner(classifier: c)
         bleScanner = scanner
         locationTracker.configure(modelContext: modelContext)
+        locationTracker.startTracking()  // Request location auth early — CWWiFiClient.ssid() requires it on macOS 14+
         annotationStore.configure(modelContext: modelContext)
 
         let monitor = BackgroundMonitor(
