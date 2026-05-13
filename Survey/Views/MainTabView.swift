@@ -5,6 +5,7 @@ struct MainTabView: View {
     @State private var signatureDB = SignatureDatabase()
     @State private var classifier: DeviceClassifier?
     @State private var bleScanner: BLEScanner?
+    @State private var backgroundMonitor: BackgroundMonitor?
     @State private var locationTracker = LocationTracker()
     @State private var privacyScorer = PrivacyScorer()
     @State private var wifiAnalyzer = WiFiAnalyzer()
@@ -25,14 +26,22 @@ struct MainTabView: View {
 
     var body: some View {
         Group {
-            if let scanner = bleScanner {
+            if let scanner = bleScanner, let monitor = backgroundMonitor {
                 TabView(selection: $selectedTab) {
+                    MonitorView()
+                        .tabItem {
+                            Label("Monitor", systemImage: "shield.checkered")
+                        }
+                        .tag(0)
+                        .environment(monitor)
+                        .environment(scanner)
+
                     if showBluetoothTab {
                         BluetoothDashboardView()
                             .tabItem {
                                 Label("Bluetooth", systemImage: "antenna.radiowaves.left.and.right")
                             }
-                            .tag(0)
+                            .tag(1)
                             .environment(scanner)
                     }
 
@@ -41,7 +50,7 @@ struct MainTabView: View {
                             .tabItem {
                                 Label("Location", systemImage: "location.fill")
                             }
-                            .tag(1)
+                            .tag(2)
                             .environment(scanner)
                             .environment(locationTracker)
                             .environment(privacyScorer)
@@ -53,7 +62,7 @@ struct MainTabView: View {
                             .tabItem {
                                 Label("WiFi", systemImage: "wifi")
                             }
-                            .tag(2)
+                            .tag(3)
                             .environment(wifiAnalyzer)
                             .environment(ouiDatabase)
                             .environment(threatAssessor)
@@ -65,8 +74,14 @@ struct MainTabView: View {
                             .tabItem {
                                 Label("SDR", systemImage: "waveform")
                             }
-                            .tag(3)
+                            .tag(4)
                             .environment(sdrDevice)
+                    }
+                }
+                .onChange(of: scanner.discoveredDevices.count) {
+                    // Feed newly discovered BLE devices to the monitor
+                    for device in scanner.discoveredDevices.values {
+                        monitor.checkBLEDevice(device)
                     }
                 }
             } else {
@@ -87,8 +102,18 @@ struct MainTabView: View {
     private func setupServices() {
         let c = DeviceClassifier(signatureDB: signatureDB)
         classifier = c
-        bleScanner = BLEScanner(classifier: c)
+        let scanner = BLEScanner(classifier: c)
+        bleScanner = scanner
         locationTracker.configure(modelContext: modelContext)
+
+        let monitor = BackgroundMonitor(
+            scanner: scanner,
+            wifiAnalyzer: wifiAnalyzer,
+            threatAssessor: threatAssessor,
+            ouiDatabase: ouiDatabase
+        )
+        backgroundMonitor = monitor
+        monitor.start()
     }
 }
 
