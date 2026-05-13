@@ -3,7 +3,9 @@ import CoreBluetooth
 
 struct BluetoothDashboardView: View {
     @Environment(BLEScanner.self) private var scanner
+    @Environment(AnnotationStore.self) private var annotations
     @State private var showHelp = false
+    @State private var hideKnown = false
 
     var body: some View {
         NavigationStack {
@@ -17,6 +19,14 @@ struct BluetoothDashboardView: View {
             }
             .navigationTitle("Bluetooth")
             .toolbar {
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        hideKnown.toggle()
+                    } label: {
+                        Image(systemName: hideKnown ? "eye.slash" : "eye")
+                    }
+                    .help(hideKnown ? "Show known devices" : "Hide known devices")
+                }
                 ToolbarItem(placement: .automatic) {
                     Button {
                         showHelp = true
@@ -148,14 +158,19 @@ struct BluetoothDashboardView: View {
             }
         } else {
             ForEach(scanner.displayDevices, id: \.0) { category, devices in
-                Section {
-                    ForEach(devices) { device in
-                        NavigationLink(destination: DeviceDetailView(device: device)) {
-                            DeviceRowView(device: device)
+                let filtered = hideKnown
+                    ? devices.filter { !annotations.isKnown(AnnotationStore.bleIdentifier(for: $0)) }
+                    : devices
+                if !filtered.isEmpty {
+                    Section {
+                        ForEach(filtered) { device in
+                            NavigationLink(destination: DeviceDetailView(device: device)) {
+                                DeviceRowView(device: device, annotations: annotations)
+                            }
                         }
+                    } header: {
+                        Label(category.displayName, systemImage: category.systemImage)
                     }
-                } header: {
-                    Label(category.displayName, systemImage: category.systemImage)
                 }
             }
         }
@@ -176,13 +191,25 @@ struct BluetoothDashboardView: View {
 
 private struct DeviceRowView: View {
     let device: DiscoveredPeripheral
+    let annotations: AnnotationStore
+
+    private var annotationID: String {
+        AnnotationStore.bleIdentifier(for: device)
+    }
 
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
-                Text(device.displayName)
-                    .font(.body)
-                    .fontWeight(device.classification?.threatLevel == .high ? .semibold : .regular)
+                HStack(spacing: 6) {
+                    Text(device.displayName)
+                        .font(.body)
+                        .fontWeight(device.classification?.threatLevel == .high ? .semibold : .regular)
+                    if annotations.isKnown(annotationID) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.caption)
+                            .foregroundStyle(.green)
+                    }
+                }
 
                 HStack(spacing: 8) {
                     if let mfr = device.manufacturer {
@@ -200,7 +227,13 @@ private struct DeviceRowView: View {
                     }
                 }
 
-                if let desc = device.classification?.description {
+                let note = annotations.note(for: annotationID)
+                if !note.isEmpty {
+                    Text(note)
+                        .font(.caption2)
+                        .foregroundStyle(.blue)
+                        .lineLimit(1)
+                } else if let desc = device.classification?.description {
                     Text(desc)
                         .font(.caption2)
                         .foregroundStyle(.tertiary)

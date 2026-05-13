@@ -13,6 +13,7 @@ struct MainTabView: View {
     @State private var threatAssessor = ThreatAssessor()
     @State private var apFingerprinter = APFingerprinter()
     @State private var sdrDevice = RTLSDRDevice()
+    @State private var annotationStore = AnnotationStore()
     @State private var selectedTab = 0
     @State private var showOnboarding = false
 
@@ -43,6 +44,7 @@ struct MainTabView: View {
                             }
                             .tag(1)
                             .environment(scanner)
+                            .environment(annotationStore)
                     }
 
                     if showLocationTab {
@@ -67,6 +69,7 @@ struct MainTabView: View {
                             .environment(ouiDatabase)
                             .environment(threatAssessor)
                             .environment(apFingerprinter)
+                            .environment(annotationStore)
                     }
 
                     if showSDRTab {
@@ -105,6 +108,7 @@ struct MainTabView: View {
         let scanner = BLEScanner(classifier: c)
         bleScanner = scanner
         locationTracker.configure(modelContext: modelContext)
+        annotationStore.configure(modelContext: modelContext)
 
         let monitor = BackgroundMonitor(
             scanner: scanner,

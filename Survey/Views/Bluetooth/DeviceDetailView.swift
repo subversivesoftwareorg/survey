@@ -2,9 +2,17 @@ import SwiftUI
 
 struct DeviceDetailView: View {
     let device: DiscoveredPeripheral
+    @Environment(AnnotationStore.self) private var annotations
+    @State private var noteText: String = ""
+    @State private var isKnown: Bool = false
+
+    private var annotationID: String {
+        AnnotationStore.bleIdentifier(for: device)
+    }
 
     var body: some View {
         List {
+            annotationSection
             identificationSection
             signalSection
             if let classification = device.classification {
@@ -13,6 +21,38 @@ struct DeviceDetailView: View {
             technicalSection
         }
         .navigationTitle(device.displayName)
+        .onAppear {
+            isKnown = annotations.isKnown(annotationID)
+            noteText = annotations.note(for: annotationID)
+        }
+    }
+
+    @ViewBuilder
+    private var annotationSection: some View {
+        Section("Your Notes") {
+            Toggle(isOn: $isKnown) {
+                Label("Known Device", systemImage: isKnown ? "checkmark.seal.fill" : "checkmark.seal")
+            }
+            .onChange(of: isKnown) {
+                annotations.setKnown(annotationID, isKnown: isKnown, source: "bluetooth", displayName: device.displayName)
+            }
+
+            TextField("Add a note about this device...", text: $noteText, axis: .vertical)
+                .lineLimit(2...5)
+                .onChange(of: noteText) {
+                    annotations.setNote(annotationID, note: noteText, source: "bluetooth", displayName: device.displayName)
+                }
+
+            if isKnown {
+                HStack {
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(.green)
+                    Text("You've marked this as a known device")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
     }
 
     @ViewBuilder

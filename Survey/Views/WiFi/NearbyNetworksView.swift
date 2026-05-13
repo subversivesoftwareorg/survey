@@ -3,8 +3,10 @@ import SwiftUI
 struct NearbyNetworksView: View {
     @Environment(WiFiAnalyzer.self) private var analyzer
     @Environment(APFingerprinter.self) private var fingerprinter
+    @Environment(AnnotationStore.self) private var annotations
 
     @State private var isScanning = false
+    @State private var hideKnown = false
 
     var grouped: [(category: APCategory, networks: [NearbyNetwork])] {
         let cats = APCategory.allCases
@@ -42,18 +44,31 @@ struct NearbyNetworksView: View {
                 }
             } else {
                 ForEach(grouped, id: \.category) { group in
-                    Section {
-                        ForEach(group.networks) { net in
-                            NearbyNetworkRow(network: net, fingerprinter: fingerprinter)
+                    let filtered = hideKnown
+                        ? group.networks.filter { !annotations.isKnown(AnnotationStore.wifiIdentifier(bssid: $0.bssid, ssid: $0.ssid)) }
+                        : group.networks
+                    if !filtered.isEmpty {
+                        Section {
+                            ForEach(filtered) { net in
+                                NearbyNetworkRow(network: net, fingerprinter: fingerprinter, annotations: annotations)
+                            }
+                        } header: {
+                            Label(group.category.displayName, systemImage: group.category.systemImage)
                         }
-                    } header: {
-                        Label(group.category.displayName, systemImage: group.category.systemImage)
                     }
                 }
             }
         }
         .navigationTitle("Nearby Networks")
         .toolbar {
+            ToolbarItem(placement: .automatic) {
+                Button {
+                    hideKnown.toggle()
+                } label: {
+                    Image(systemName: hideKnown ? "eye.slash" : "eye")
+                }
+                .help(hideKnown ? "Show known networks" : "Hide known networks")
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button {
                     Task { await runScan() }
@@ -87,6 +102,7 @@ struct NearbyNetworksView: View {
 struct NearbyNetworkRow: View {
     let network: NearbyNetwork
     let fingerprinter: APFingerprinter
+    let annotations: AnnotationStore
 
     private var fingerprint: APFingerprint {
         fingerprinter.fingerprint(
@@ -108,8 +124,15 @@ struct NearbyNetworkRow: View {
                 .frame(width: 22, height: 18)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(network.ssid)
-                    .font(.body)
+                HStack(spacing: 6) {
+                    Text(network.ssid)
+                        .font(.body)
+                    if annotations.isKnown(AnnotationStore.wifiIdentifier(bssid: network.bssid, ssid: network.ssid)) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.caption)
+                            .foregroundStyle(.green)
+                    }
+                }
                 HStack(spacing: 6) {
                     Text(fingerprint.channelDescription)
                         .font(.caption)

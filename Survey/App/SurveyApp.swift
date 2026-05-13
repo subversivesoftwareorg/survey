@@ -15,6 +15,7 @@ struct SurveyApp: App {
             DetectedDevice.self,
             LocationSnapshot.self,
             NetworkRecord.self,
+            DeviceAnnotation.self,
         ])
         let modelConfiguration = ModelConfiguration(
             schema: schema,

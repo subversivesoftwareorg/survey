@@ -5,6 +5,7 @@ struct WiFiDashboardView: View {
     @Environment(OUIDatabase.self) private var ouiDB
     @Environment(ThreatAssessor.self) private var assessor
     @Environment(APFingerprinter.self) private var fingerprinter
+    @Environment(AnnotationStore.self) private var annotations
 
     @State private var currentAssessment: ThreatAssessment?
     @State private var currentFingerprint: APFingerprint?
@@ -16,6 +17,9 @@ struct WiFiDashboardView: View {
         NavigationStack {
             List {
                 currentNetworkSection
+                if analyzer.isConnected, let bssid = analyzer.currentBSSID {
+                    wifiAnnotationSection(bssid: bssid, ssid: analyzer.currentSSID ?? "")
+                }
                 if let fp = currentFingerprint {
                     fingerprintSection(fp)
                 }
@@ -144,6 +148,44 @@ struct WiFiDashboardView: View {
                     Spacer()
                 }
                 .padding(.vertical, 12)
+            }
+        }
+    }
+
+    // MARK: Annotation
+
+    @ViewBuilder
+    private func wifiAnnotationSection(bssid: String, ssid: String) -> some View {
+        let annotationID = AnnotationStore.wifiIdentifier(bssid: bssid, ssid: ssid)
+        let known = annotations.isKnown(annotationID)
+        let note = annotations.note(for: annotationID)
+
+        Section("Your Notes") {
+            Toggle(isOn: Binding(
+                get: { known },
+                set: { newValue in
+                    annotations.setKnown(annotationID, isKnown: newValue, source: "wifi", displayName: ssid)
+                }
+            )) {
+                Label("Known Network", systemImage: known ? "checkmark.seal.fill" : "checkmark.seal")
+            }
+
+            TextField("Add a note about this network...", text: Binding(
+                get: { note },
+                set: { newValue in
+                    annotations.setNote(annotationID, note: newValue, source: "wifi", displayName: ssid)
+                }
+            ), axis: .vertical)
+            .lineLimit(2...5)
+
+            if known {
+                HStack {
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(.green)
+                    Text("You've marked this as a known network")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
     }
