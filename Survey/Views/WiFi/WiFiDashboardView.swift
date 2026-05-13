@@ -10,6 +10,7 @@ struct WiFiDashboardView: View {
     @State private var currentFingerprint: APFingerprint?
     @State private var isScanning = false
     @State private var showHelp = false
+    @State private var refreshTimer: Timer?
 
     var body: some View {
         NavigationStack {
@@ -25,6 +26,22 @@ struct WiFiDashboardView: View {
             }
             .navigationTitle("WiFi")
             .toolbar {
+                ToolbarItem(placement: .automatic) {
+                    if analyzer.availableInterfaces.count > 1 {
+                        Picker("Interface", selection: Binding(
+                            get: { analyzer.selectedInterface ?? "" },
+                            set: { newValue in
+                                analyzer.selectedInterface = newValue
+                                Task { await refreshNetwork() }
+                            }
+                        )) {
+                            ForEach(analyzer.availableInterfaces, id: \.self) { name in
+                                Text(name).tag(name)
+                            }
+                        }
+                        .frame(width: 80)
+                    }
+                }
                 ToolbarItem(placement: .automatic) {
                     Button {
                         showHelp = true
@@ -46,6 +63,11 @@ struct WiFiDashboardView: View {
             }
             .task {
                 await refreshNetwork()
+                startAutoRefresh()
+            }
+            .onDisappear {
+                refreshTimer?.invalidate()
+                refreshTimer = nil
             }
         }
     }
@@ -257,6 +279,16 @@ struct WiFiDashboardView: View {
     }
 
     // MARK: Refresh
+
+    private func startAutoRefresh() {
+        refreshTimer?.invalidate()
+        refreshTimer = Timer.scheduledTimer(withTimeInterval: 10.0, repeats: true) { _ in
+            Task { @MainActor in
+                await refreshNetwork()
+            }
+        }
+        refreshTimer?.tolerance = 2.0
+    }
 
     private func refreshNetwork() async {
         await analyzer.fetchCurrentNetwork()

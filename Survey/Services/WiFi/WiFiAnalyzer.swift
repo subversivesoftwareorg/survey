@@ -41,10 +41,33 @@ final class WiFiAnalyzer {
     private(set) var nearbyNetworks: [NearbyNetwork] = []
     private(set) var savedNetworks: [SavedNetworkProfile] = []
 
+    // Multi-interface support
+    private(set) var availableInterfaces: [String] = []
+    var selectedInterface: String?
+
     var isSecure: Bool { !securityDescription.isEmpty && securityDescription != "None" }
 
+    /// Discover all WiFi interfaces (built-in + USB adapters).
+    func refreshInterfaces() {
+        let names = CWWiFiClient.shared().interfaces()?.compactMap { $0.interfaceName } ?? []
+        availableInterfaces = names
+        // Auto-select if nothing selected or current selection is gone
+        if selectedInterface == nil || !names.contains(selectedInterface ?? "") {
+            selectedInterface = names.first
+        }
+    }
+
+    private func currentInterface() -> CWInterface? {
+        if let name = selectedInterface {
+            return CWWiFiClient.shared().interface(withName: name)
+        }
+        return CWWiFiClient.shared().interface()
+    }
+
     func fetchCurrentNetwork() async {
-        guard let interface = CWWiFiClient.shared().interface() else {
+        refreshInterfaces()
+
+        guard let interface = currentInterface() else {
             clearState()
             lastFetchError = "No WiFi interface found"
             return
@@ -80,7 +103,7 @@ final class WiFiAnalyzer {
     }
 
     func fetchSavedNetworks() {
-        guard let set = CWWiFiClient.shared().interface()?.configuration()?.networkProfiles else {
+        guard let set = currentInterface()?.configuration()?.networkProfiles else {
             savedNetworks = []
             return
         }
@@ -97,7 +120,7 @@ final class WiFiAnalyzer {
     }
 
     func scanNearbyNetworks() async {
-        guard let interface = CWWiFiClient.shared().interface() else { return }
+        guard let interface = currentInterface() else { return }
         do {
             let networks = try interface.scanForNetworks(withName: nil)
             nearbyNetworks = networks.compactMap { (net: CWNetwork) -> NearbyNetwork? in
