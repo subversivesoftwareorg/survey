@@ -8,8 +8,6 @@ struct SettingsView: View {
     @AppStorage("showBluetoothTab") private var showBluetoothTab = true
     @AppStorage("showLocationTab") private var showLocationTab = true
     @AppStorage("showWiFiTab") private var showWiFiTab = true
-    @AppStorage("showSDRTab") private var showSDRTab = true
-
     var body: some View {
         Form {
             Section {
@@ -21,9 +19,6 @@ struct SettingsView: View {
                 }
                 Toggle(isOn: $showWiFiTab) {
                     Label("WiFi", systemImage: "wifi")
-                }
-                Toggle(isOn: $showSDRTab) {
-                    Label("SDR", systemImage: "waveform")
                 }
             } header: {
                 Text("Visible Tabs")

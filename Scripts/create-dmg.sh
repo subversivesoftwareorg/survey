@@ -5,7 +5,6 @@ set -e
 #
 # Prerequisites:
 #   brew install create-dmg
-#   brew install librtlsdr   (for SDR support)
 #
 # Environment variables (optional — prompted if missing):
 #   APPLE_ID        — your Apple ID email for notarization
@@ -79,8 +78,6 @@ fi
 cd "$PROJECT_DIR"
 
 # ── Build (arm64) ────────────────────────────────────────────────
-# arm64-only: librtlsdr from Homebrew is arm64-only, so universal
-# builds fail at link time. All current Macs are Apple Silicon.
 echo "==> Building $APP_NAME v$VERSION build $NEW_BUILD (Release, arm64)..."
 xcodebuild -project "$PROJECT_DIR/$APP_NAME.xcodeproj" \
     -scheme "$APP_NAME" \
@@ -103,34 +100,6 @@ if [ ! -f "$APP_PATH/Contents/MacOS/$APP_NAME" ]; then
     echo "Error: Build produced an app bundle but the binary is missing!"
     echo "Check the full build log for compiler errors."
     exit 1
-fi
-
-# ── Embed librtlsdr if available ──────────────────────────────────
-# Survey links against librtlsdr for SDR support. For distribution,
-# we embed the dylib so users don't need Homebrew installed.
-RTLSDR_LIB=$(find /opt/homebrew/lib /usr/local/lib -name "librtlsdr.dylib" 2>/dev/null | head -1)
-if [ -n "$RTLSDR_LIB" ]; then
-    echo "==> Embedding librtlsdr from $RTLSDR_LIB..."
-    FRAMEWORKS_DIR="$APP_PATH/Contents/Frameworks"
-    mkdir -p "$FRAMEWORKS_DIR"
-    cp "$RTLSDR_LIB" "$FRAMEWORKS_DIR/"
-
-    # Also copy libusb dependency
-    LIBUSB=$(otool -L "$RTLSDR_LIB" | grep libusb | awk '{print $1}')
-    if [ -n "$LIBUSB" ] && [ -f "$LIBUSB" ]; then
-        cp "$LIBUSB" "$FRAMEWORKS_DIR/"
-        # Fix librtlsdr's reference to libusb
-        install_name_tool -change "$LIBUSB" "@executable_path/../Frameworks/$(basename "$LIBUSB")" "$FRAMEWORKS_DIR/librtlsdr.dylib"
-    fi
-
-    # Fix the executable's reference to librtlsdr
-    RTLSDR_REF=$(otool -L "$APP_PATH/Contents/MacOS/$APP_NAME" | grep librtlsdr | awk '{print $1}')
-    if [ -n "$RTLSDR_REF" ]; then
-        install_name_tool -change "$RTLSDR_REF" "@executable_path/../Frameworks/librtlsdr.dylib" "$APP_PATH/Contents/MacOS/$APP_NAME"
-    fi
-
-    # Set the dylib's install name
-    install_name_tool -id "@executable_path/../Frameworks/librtlsdr.dylib" "$FRAMEWORKS_DIR/librtlsdr.dylib"
 fi
 
 # ── Code signing ──────────────────────────────────────────────────

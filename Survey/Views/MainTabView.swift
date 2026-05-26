@@ -12,7 +12,6 @@ struct MainTabView: View {
     @State private var ouiDatabase = OUIDatabase()
     @State private var threatAssessor = ThreatAssessor()
     @State private var apFingerprinter = APFingerprinter()
-    @State private var sdrDevice = RTLSDRDevice()
     @State private var annotationStore = AnnotationStore()
     @State private var selectedTab = 0
     @State private var showOnboarding = false
@@ -23,8 +22,6 @@ struct MainTabView: View {
     @AppStorage("showBluetoothTab") private var showBluetoothTab = true
     @AppStorage("showLocationTab") private var showLocationTab = true
     @AppStorage("showWiFiTab") private var showWiFiTab = true
-    @AppStorage("showSDRTab") private var showSDRTab = true
-
     var body: some View {
         Group {
             if let scanner = bleScanner, let monitor = backgroundMonitor {
@@ -72,14 +69,6 @@ struct MainTabView: View {
                             .environment(annotationStore)
                     }
 
-                    if showSDRTab {
-                        SDRDashboardView()
-                            .tabItem {
-                                Label("SDR", systemImage: "waveform")
-                            }
-                            .tag(4)
-                            .environment(sdrDevice)
-                    }
                 }
                 .onChange(of: scanner.discoveredDevices.count) {
                     // Feed newly discovered BLE devices to the monitor

@@ -8,8 +8,6 @@ struct SurveyApp: App {
     @State private var showBluetoothHelp = false
     @State private var showWiFiHelp = false
     @State private var showLocationHelp = false
-    @State private var showSDRHelp = false
-
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             DetectedDevice.self,
@@ -37,7 +35,6 @@ struct SurveyApp: App {
                 .sheet(isPresented: $showBluetoothHelp) { BluetoothHelpView() }
                 .sheet(isPresented: $showWiFiHelp) { WiFiHelpView() }
                 .sheet(isPresented: $showLocationHelp) { LocationHelpView() }
-                .sheet(isPresented: $showSDRHelp) { SDRHelpView() }
         }
         .modelContainer(sharedModelContainer)
         .defaultSize(width: 900, height: 650)
@@ -57,9 +54,6 @@ struct SurveyApp: App {
                 }
                 Button("Location Guide") {
                     showLocationHelp = true
-                }
-                Button("SDR Guide") {
-                    showSDRHelp = true
                 }
                 Divider()
                 Button("Privacy Settings Walkthrough") {
