@@ -57,6 +57,7 @@
 		EB7D85B1685C75E1D0A8CA50 /* RiskBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5D49A3FB399B1AEB19E4057 /* RiskBadge.swift */; };
 		F0DF237D380B230D2A10ABEF /* LocationHelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCAE08142FF109AB466DED0A /* LocationHelpView.swift */; };
 		F42708590F7D16ECF6010A66 /* SurveyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081DD4AC629AB8C53C224B49 /* SurveyApp.swift */; };
+		CC0000000000000000000011 /* CheckForUpdatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000010 /* CheckForUpdatesView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -111,6 +112,7 @@
 		F87C2D2064043CFEBE0DA257 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
 		F8A5F883E9A2E9061B833C6F /* SettingsGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsGuideView.swift; sourceTree = "<group>"; };
 		FCFEA6A56D4F582A582768ED /* NetworkRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkRecord.swift; sourceTree = "<group>"; };
+		CC0000000000000000000010 /* CheckForUpdatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckForUpdatesView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -159,11 +161,20 @@
 				C8DA6FCDC97CCD2F664DF205 /* MonitorView.swift */,
 				CBEEF4684192BE121E152FAB /* SettingsView.swift */,
 				3314E94BF84B81DC88957120 /* Bluetooth */,
+				CC0000000000000000000012 /* Components */,
 				7795BF6B05FE40D194189509 /* Location */,
 				4F29B14D7CFE6D1EB308F34F /* Shared */,
 				697A4081D3841824CB67E1A2 /* WiFi */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		CC0000000000000000000012 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000010 /* CheckForUpdatesView.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 		3314E94BF84B81DC88957120 /* Bluetooth */ = {
@@ -331,6 +342,7 @@
 			);
 			name = Survey;
 			packageProductDependencies = (
+				CC0000000000000000000002 /* Sparkle */,
 			);
 			productName = Survey;
 			productReference = 49924E4FFB2A6846EE90CB4B /* Survey.app */;
@@ -363,6 +375,9 @@
 			productRefGroup = 586803EF3EEDDB6484551736 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
+			packageReferences = (
+				CC0000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			targets = (
 				3AC192947DB2FAD63AFCCAEB /* Survey */,
 			);
@@ -429,6 +444,7 @@
 				DF9659267F59CB23A8E3AA87 /* WiFiAnalyzer.swift in Sources */,
 				12A4CE160D2D3910780B5CE8 /* WiFiDashboardView.swift in Sources */,
 				9F0EB44955185F318EB6788D /* WiFiHelpView.swift in Sources */,
+				CC0000000000000000000011 /* CheckForUpdatesView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -616,6 +632,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CC0000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CC0000000000000000000002 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC0000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 22BC19AFE2E41D11EAB9B152 /* Project object */;
 }

@@ -22,5 +22,9 @@
 	<string>Survey uses your location to show you what apps with location permissions can see about your movements.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>SUFeedURL</key>
+	<string>https://subversivesoftware.org/updates/survey/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>o8LVWN856eET9FIPLD7qHGEDu6+7s9amIf+TH2pIEHs=</string>
 </dict>
 </plist>

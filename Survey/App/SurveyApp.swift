@@ -1,9 +1,14 @@
 import SwiftUI
 import SwiftData
+import Sparkle
 
 @main
 struct SurveyApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+
+    private let updaterController = SPUStandardUpdaterController(
+        startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil
+    )
 
     @State private var showBluetoothHelp = false
     @State private var showWiFiHelp = false
@@ -43,6 +48,10 @@ struct SurveyApp: App {
                 Button("About Survey") {
                     appDelegate.showAboutPanel(nil)
                 }
+            }
+
+            CommandGroup(after: .appInfo) {
+                CheckForUpdatesView(updater: updaterController.updater)
             }
 
             CommandGroup(replacing: .help) {

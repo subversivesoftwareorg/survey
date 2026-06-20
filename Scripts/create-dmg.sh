@@ -24,6 +24,17 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 BUILD_DIR="$PROJECT_DIR/build"
 DERIVED_DATA="$BUILD_DIR/DerivedData"
 
+# ── Verify clean working directory ──────────────────────────────
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    if [ -n "$(git status --porcelain)" ]; then
+        echo "Error: Working directory has uncommitted changes."
+        echo "Commit or stash them before building a release."
+        echo ""
+        git status --short
+        exit 1
+    fi
+fi
+
 # ── Auto-increment build number ──────────────────────────────────
 # Read current build number from Info.plist and increment it.
 # This ensures every DMG has a unique version so builds are never
@@ -104,24 +115,33 @@ fi
 
 # ── Code signing ──────────────────────────────────────────────────
 if [ -n "$IDENTITY" ]; then
-    echo "==> Signing with: $IDENTITY"
-    # Sign embedded frameworks/dylibs first
-    if [ -d "$APP_PATH/Contents/Frameworks" ]; then
-        find "$APP_PATH/Contents/Frameworks" -type f \( -name "*.dylib" -o -name "*.so" \) | while read -r lib; do
-            codesign --force --options runtime --sign "$IDENTITY" --timestamp "$lib"
+    echo "==> Signing embedded frameworks and helpers..."
+    SPARKLE_FW="$APP_PATH/Contents/Frameworks/Sparkle.framework"
+    if [ -d "$SPARKLE_FW" ]; then
+        # Sign XPC services (innermost first)
+        for xpc in "$SPARKLE_FW"/Versions/B/XPCServices/*.xpc; do
+            [ -d "$xpc" ] && codesign --force --options runtime --sign "$IDENTITY" --timestamp "$xpc"
         done
-        find "$APP_PATH/Contents/Frameworks" -type d -name "*.framework" | while read -r fw; do
-            codesign --force --options runtime --sign "$IDENTITY" --timestamp "$fw"
+        # Sign helper apps
+        for app in "$SPARKLE_FW"/Versions/B/*.app; do
+            [ -d "$app" ] && codesign --force --options runtime --sign "$IDENTITY" --timestamp "$app"
         done
+        # Sign standalone executables
+        for bin in "$SPARKLE_FW"/Versions/B/Autoupdate; do
+            [ -f "$bin" ] && codesign --force --options runtime --sign "$IDENTITY" --timestamp "$bin"
+        done
+        # Sign the framework itself
+        codesign --force --options runtime --sign "$IDENTITY" --timestamp "$SPARKLE_FW"
     fi
-    # Sign the app
+
+    echo "==> Signing app with: $IDENTITY"
     codesign --force --options runtime \
         --sign "$IDENTITY" \
         --timestamp \
         --entitlements "$PROJECT_DIR/Survey.entitlements" \
         "$APP_PATH"
     echo "==> Verifying signature..."
-    codesign --verify --verbose=2 "$APP_PATH"
+    codesign --verify --verbose=2 --deep "$APP_PATH"
     echo "    Signature OK"
 fi
 
@@ -195,31 +215,106 @@ if [ "$SKIP_NOTARIZE" = false ] && [ -n "$IDENTITY" ]; then
     fi
 fi
 
+# ── Sparkle update archive + appcast ────────────────────────────
+echo "==> Creating Sparkle update archive..."
+SPARKLE_DIR="$BUILD_DIR/sparkle"
+rm -rf "$SPARKLE_DIR"
+mkdir -p "$SPARKLE_DIR"
+
+ZIP_NAME="Survey-${VERSION}-b${NEW_BUILD}.zip"
+ZIP_PATH="$SPARKLE_DIR/$ZIP_NAME"
+ditto -c -k --keepParent "$APP_PATH" "$ZIP_PATH"
+echo "  Archive: $ZIP_PATH"
+
+GENERATE_APPCAST=$(find "$DERIVED_DATA/SourcePackages/artifacts" \
+    "$HOME/Library/Developer/Xcode/DerivedData"/Survey-*/SourcePackages/artifacts \
+    -name "generate_appcast" -type f 2>/dev/null | head -1)
+if [ -n "$GENERATE_APPCAST" ] && [ -x "$GENERATE_APPCAST" ]; then
+    echo "==> Generating appcast.xml..."
+    "$GENERATE_APPCAST" "$SPARKLE_DIR"
+    echo "  Appcast: $SPARKLE_DIR/appcast.xml"
+else
+    echo "WARNING: generate_appcast not found"
+    echo "  Run: xcodebuild -project $APP_NAME.xcodeproj -scheme $APP_NAME -resolvePackageDependencies"
+fi
+
+# ── Stage appcast to website (binaries go to GitHub Releases) ────
+WWW_UPDATES="$PROJECT_DIR/../www/static/updates/survey"
+if [ -d "$PROJECT_DIR/../www" ]; then
+    mkdir -p "$WWW_UPDATES"
+    [ -f "$SPARKLE_DIR/appcast.xml" ] && cp -f "$SPARKLE_DIR/appcast.xml" "$WWW_UPDATES/"
+    echo "  Appcast staged to: $WWW_UPDATES/appcast.xml"
+fi
+
 # ── Cleanup ──────────────────────────────────────────────────────
 rm -rf "$STAGING_DIR"
 
 echo ""
-echo "Done! DMG created at:"
-echo "  $DMG_PATH"
-echo "  Version: $VERSION (build $NEW_BUILD)"
-echo "  Size: $(ls -lh "$DMG_PATH" | awk '{print $5}')"
-echo "  Architectures: $ARCHS"
+echo "Done!"
+echo "  DMG:      $DMG_PATH ($(ls -lh "$DMG_PATH" | awk '{print $5}'))"
+echo "  ZIP:      $ZIP_PATH (for Sparkle auto-update)"
+echo "  Version:  $VERSION (build $NEW_BUILD)"
+echo "  Arch:     $ARCHS"
 if [ -n "$IDENTITY" ]; then
-    echo "  Signed with: $IDENTITY"
+    echo "  Signed:   $IDENTITY"
 fi
-
 echo ""
 echo "Build number $NEW_BUILD has been written to Info.plist."
 
-# ── Git tag ──────────────────────────────────────────────────────
+# ── Git tag + push ───────────────────────────────────────────────
 TAG="v${VERSION}-b${NEW_BUILD}"
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     git add "$PLIST"
     git commit -m "Build $NEW_BUILD for v$VERSION distribution" 2>/dev/null || true
     git tag -a "$TAG" -m "$APP_NAME $VERSION build $NEW_BUILD"
     echo "  Tagged: $TAG"
-    echo ""
-    echo "Push with: git push && git push --tags"
+    echo "==> Pushing to remote..."
+    git push && git push --tags
 else
     echo "Not in a git repo — skipping tag."
+fi
+
+# ── GitHub Release ───────────────────────────────────────────────
+if command -v gh >/dev/null 2>&1; then
+    echo "==> Creating GitHub release..."
+    PREV_TAG=$(git tag --sort=-v:refname | grep -v "^$TAG$" | head -1)
+    if [ -n "$PREV_TAG" ]; then
+        RELEASE_NOTES=$(git log --pretty=format:"- %s" "$PREV_TAG".."$TAG" -- . ':!Info.plist' | grep -v "^- Build [0-9]")
+    fi
+    if [ -z "$RELEASE_NOTES" ]; then
+        RELEASE_NOTES="Survey $VERSION build $NEW_BUILD"
+    fi
+
+    NOTES_BODY="## What's New
+
+$RELEASE_NOTES
+
+## Install
+
+Download **$DMG_NAME**, open it, and drag Survey to your Applications folder.
+
+Existing users with auto-update enabled will receive this update automatically via Sparkle."
+
+    REPO_SLUG=$(gh repo view --json nameWithOwner -q .nameWithOwner)
+
+    gh release create "$TAG" "$DMG_PATH" "$ZIP_PATH" \
+        --title "Survey $VERSION (build $NEW_BUILD)" \
+        --notes "$NOTES_BODY" \
+        && echo "  Release: https://github.com/$REPO_SLUG/releases/tag/$TAG" \
+        || echo "  WARNING: GitHub release creation failed."
+
+    # Rewrite appcast enclosure URL to point at GitHub Releases
+    GITHUB_ZIP_URL="https://github.com/$REPO_SLUG/releases/download/$TAG/$ZIP_NAME"
+    if [ -f "$WWW_UPDATES/appcast.xml" ]; then
+        sed -i '' "s|url=\"[^\"]*$ZIP_NAME\"|url=\"$GITHUB_ZIP_URL\"|" "$WWW_UPDATES/appcast.xml"
+        echo "  Appcast URL rewritten to: $GITHUB_ZIP_URL"
+    fi
+else
+    echo "  gh CLI not found — skipping GitHub release. Install with: brew install gh"
+fi
+
+# ── Website deploy reminder ──────────────────────────────────────
+echo ""
+if [ -d "$WWW_UPDATES" ]; then
+    echo "Next: cd ../www && git add -A && git commit -m \"Survey $VERSION build $NEW_BUILD\" && git push"
 fi
