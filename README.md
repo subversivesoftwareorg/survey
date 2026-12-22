@@ -22,8 +22,8 @@ Most computers continuously broadcast information that nearby devices, networks,
 ## Getting started
 
 ```bash
-git clone <repo>
-cd elucidate.app
+git clone https://github.com/subversivesoftwareorg/survey.git
+cd survey
 open Survey.xcodeproj
 ```
 

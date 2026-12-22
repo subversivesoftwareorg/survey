@@ -1,6 +1,6 @@
 # Apple Code Signing, Notarization & Gatekeeper Guide
 
-A practical guide for signing and notarizing Tapped for distribution outside the Mac App Store.
+A practical guide for signing and notarizing Survey for distribution outside the Mac App Store.
 
 ## Overview
 
@@ -40,7 +40,7 @@ Notarization requires an app-specific password (not your Apple ID password).
 
 1. Go to [appleid.apple.com](https://appleid.apple.com)
 2. Sign-In and Security → App-Specific Passwords
-3. Generate a new password, name it "Tapped Notarization"
+3. Generate a new password, name it "Survey Notarization"
 4. Save it somewhere secure
 
 ### Tools
@@ -72,8 +72,8 @@ If the script fails or you need to do steps individually:
 ### 1. Build
 
 ```bash
-xcodebuild -project Tapped.xcodeproj \
-    -scheme Tapped \
+xcodebuild -project Survey.xcodeproj \
+    -scheme Survey \
     -configuration Release \
     -derivedDataPath build/DerivedData \
     ARCHS="arm64 x86_64" \
@@ -87,28 +87,28 @@ xcodebuild -project Tapped.xcodeproj \
 codesign --force --deep --options runtime \
     --sign "Developer ID Application: Your Name (TEAM_ID)" \
     --timestamp \
-    build/DerivedData/Build/Products/Release/Tapped.app
+    build/DerivedData/Build/Products/Release/Survey.app
 ```
 
 ### 3. Create DMG
 
 ```bash
 # Using create-dmg (brew install create-dmg)
-create-dmg --volname "Tapped" \
-    --icon "Tapped.app" 175 190 \
+create-dmg --volname "Survey" \
+    --icon "Survey.app" 175 190 \
     --app-drop-link 425 190 \
-    build/Tapped-1.0.1.dmg \
+    build/Survey-1.0.0.dmg \
     build/dmg-staging/
 
 # Sign the DMG itself
 codesign --force --sign "Developer ID Application: Your Name (TEAM_ID)" \
-    --timestamp build/Tapped-1.0.1.dmg
+    --timestamp build/Survey-1.0.0.dmg
 ```
 
 ### 4. Notarize
 
 ```bash
-xcrun notarytool submit build/Tapped-1.0.1.dmg \
+xcrun notarytool submit build/Survey-1.0.0.dmg \
     --apple-id you@email.com \
     --team-id YOUR_TEAM_ID \
     --password "your-app-specific-password" \
@@ -119,7 +119,7 @@ xcrun notarytool submit build/Tapped-1.0.1.dmg \
 ### 5. Staple
 
 ```bash
-xcrun stapler staple build/Tapped-1.0.1.dmg
+xcrun stapler staple build/Survey-1.0.0.dmg
 ```
 
 ## Verification commands
@@ -127,20 +127,20 @@ xcrun stapler staple build/Tapped-1.0.1.dmg
 ### Check code signature
 
 ```bash
-codesign --verify --verbose=2 Tapped.app
+codesign --verify --verbose=2 Survey.app
 ```
 
 **Good output:**
 
 ```
-Tapped.app: valid on disk
-Tapped.app: satisfies its Designated Requirement
+Survey.app: valid on disk
+Survey.app: satisfies its Designated Requirement
 ```
 
 ### Check signing identity and details
 
 ```bash
-codesign -dv --verbose=2 Tapped.app
+codesign -dv --verbose=2 Survey.app
 ```
 
 Look for:
@@ -159,26 +159,26 @@ The three `Authority` lines show the full trust chain. `Runtime Version` confirm
 For an app:
 
 ```bash
-spctl --assess --verbose Tapped.app
+spctl --assess --verbose Survey.app
 ```
 
 For a DMG:
 
 ```bash
-spctl --assess --verbose --type open Tapped-1.0.1.dmg
+spctl --assess --verbose --type open Survey-1.0.0.dmg
 ```
 
 **Good output:**
 
 ```
-Tapped.app: accepted
+Survey.app: accepted
 source=Notarized Developer ID
 ```
 
 **Bad output:**
 
 ```
-Tapped.app: rejected
+Survey.app: rejected
 source=Insufficient Context
 ```
 
@@ -189,7 +189,7 @@ source=Insufficient Context
 ### Check stapling
 
 ```bash
-xcrun stapler validate Tapped-1.0.1.dmg
+xcrun stapler validate Survey-1.0.0.dmg
 ```
 
 **Good output:**
@@ -201,7 +201,7 @@ The validate action worked!
 ### Check if the binary is universal
 
 ```bash
-lipo -archs Tapped.app/Contents/MacOS/Tapped
+lipo -archs Survey.app/Contents/MacOS/Survey
 ```
 
 **Good output:**
@@ -271,7 +271,7 @@ The `--wait` flag polls Apple's servers until completion. If it hangs:
 3. If status is "Accepted", staple manually:
 
    ```bash
-   xcrun stapler staple build/Tapped-1.0.1.dmg
+   xcrun stapler staple build/Survey-1.0.0.dmg
    ```
 
 4. If status is "In Progress", wait and check again in a few minutes
@@ -292,11 +292,11 @@ Check that the other machine's macOS version meets the deployment target:
 sw_vers -productVersion
 ```
 
-Tapped requires macOS 14.0+. Also verify the binary is universal:
+Survey requires macOS 14.0+. Also check the architecture. The release script builds for Apple silicon only, so the app will not launch on an Intel Mac:
 
 ```bash
-lipo -archs Tapped.app/Contents/MacOS/Tapped
-# Should show: arm64 x86_64
+lipo -archs Survey.app/Contents/MacOS/Survey
+# Should show: arm64
 ```
 
 ### Simulating what a user sees (Gatekeeper test)
@@ -305,10 +305,10 @@ To test the full Gatekeeper experience as if the DMG was downloaded from the int
 
 ```bash
 # Add quarantine flag (simulates a Safari/Chrome download)
-xattr -w com.apple.quarantine "0081;$(printf '%x' $(date +%s));Safari;$(uuidgen)" Tapped-1.0.1.dmg
+xattr -w com.apple.quarantine "0081;$(printf '%x' $(date +%s));Safari;$(uuidgen)" Survey-1.0.0.dmg
 
 # Open it — macOS will run Gatekeeper checks
-open Tapped-1.0.1.dmg
+open Survey-1.0.0.dmg
 ```
 
 If properly signed and notarized, it opens normally. If not, you'll see the security warning dialog.
@@ -318,10 +318,10 @@ If properly signed and notarized, it opens normally. If not, you'll see the secu
 | What you want to check | Command |
 |------------------------|---------|
 | Do I have a Developer ID cert? | `security find-identity -v -p codesigning \| grep "Developer ID"` |
-| Is the app signed? | `codesign --verify --verbose=2 Tapped.app` |
-| Who signed it? | `codesign -dv --verbose=2 Tapped.app` |
-| Will Gatekeeper accept it? | `spctl --assess --verbose Tapped.app` |
-| Is the notarization ticket stapled? | `xcrun stapler validate Tapped-1.0.1.dmg` |
-| Is it a universal binary? | `lipo -archs Tapped.app/Contents/MacOS/Tapped` |
+| Is the app signed? | `codesign --verify --verbose=2 Survey.app` |
+| Who signed it? | `codesign -dv --verbose=2 Survey.app` |
+| Will Gatekeeper accept it? | `spctl --assess --verbose Survey.app` |
+| Is the notarization ticket stapled? | `xcrun stapler validate Survey-1.0.0.dmg` |
+| Is it a universal binary? | `lipo -archs Survey.app/Contents/MacOS/Survey` |
 | What notarizations have I submitted? | `xcrun notarytool history --apple-id ... --team-id ... --password ...` |
 | Why did notarization fail? | `xcrun notarytool log SUBMISSION_ID --apple-id ... --team-id ... --password ...` |
